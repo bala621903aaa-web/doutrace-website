@@ -1,0 +1,24 @@
+{
+  "name": "doutrace-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "抖忆 DouTrace 官方产品介绍站（暖纸 · Plop 手绘设计体系）",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.3.5"
+  }
+}

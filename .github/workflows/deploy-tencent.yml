@@ -1,0 +1,60 @@
+name: Deploy to Tencent Cloud Server
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check and build static site
+        run: npm run build
+
+      - name: Check if Tencent Cloud deploy secrets are configured
+        id: check_secrets
+        env:
+          TENCENT_HOST: ${{ secrets.TENCENT_HOST }}
+          TENCENT_USER: ${{ secrets.TENCENT_USER }}
+          TENCENT_SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
+        run: |
+          if [ -n "$TENCENT_HOST" ] && [ -n "$TENCENT_USER" ] && [ -n "$TENCENT_SSH_KEY" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Tencent Cloud SSH secrets not configured yet (expected during ICP filing phase). Build passed; skipping server sync."
+          fi
+
+      - name: Sync dist/ to Tencent Cloud server
+        if: steps.check_secrets.outputs.ready == 'true'
+        env:
+          TENCENT_HOST: ${{ secrets.TENCENT_HOST }}
+          TENCENT_USER: ${{ secrets.TENCENT_USER }}
+          TENCENT_PORT: ${{ secrets.TENCENT_PORT }}
+          TENCENT_SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
+          TENCENT_REMOTE_DIR: ${{ secrets.TENCENT_REMOTE_DIR }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$TENCENT_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          PORT="${TENCENT_PORT:-22}"
+          REMOTE_DIR="${TENCENT_REMOTE_DIR:-/var/www/doutrace}"
+          ssh-keyscan -p "$PORT" -H "$TENCENT_HOST" >> ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy_key -p "$PORT" "$TENCENT_USER@$TENCENT_HOST" "mkdir -p '$REMOTE_DIR'"
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/deploy_key -p $PORT" \
+            dist/ "$TENCENT_USER@$TENCENT_HOST:$REMOTE_DIR/"

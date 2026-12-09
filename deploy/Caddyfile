@@ -1,0 +1,31 @@
+# 腾讯云服务器 Caddy 配置模板（备案通过后启用，自动申请与续期免费 HTTPS 证书）
+# 使用方式：将本文件放到 /etc/caddy/Caddyfile，静态构建产物上传至 /var/www/doutrace 后执行 systemctl reload caddy
+
+www.doutrace.top {
+	redir https://doutrace.top{uri} permanent
+}
+
+doutrace.top {
+	root * /var/www/doutrace
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+
+	@immutable {
+		path /assets/* /fonts/*
+	}
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	@html {
+		path / /index.html
+	}
+	header @html Cache-Control "no-cache"
+
+	try_files {path} /index.html
+	file_server
+}

@@ -1,0 +1,265 @@
+/*
+ * DouTrace 暖纸设计体系（复用自 DouTrace docs/DESIGN.md 与 desktop/src/renderer-react/theme/tokens.css）。
+ * 字体"抖忆圆体"（SIL OFL 1.1）+ Sketchpop（SIL OFL 1.1）本地打包分发，不依赖任何在线字体 CDN。
+ */
+@font-face {
+  font-family: "抖忆圆体";
+  src: url("/fonts/DouTraceRound-Regular-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  font-feature-settings: "cv01" 1, "calt" 0, "liga" 0;
+}
+
+@font-face {
+  font-family: "抖忆圆体";
+  src: url("/fonts/DouTraceRound-Bold-subset.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  font-feature-settings: "cv01" 1, "calt" 0, "liga" 0;
+}
+
+@font-face {
+  font-family: "抖忆圆体";
+  src: url("/fonts/Sketchpop-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E;
+}
+
+:root {
+  color-scheme: light;
+
+  /* 1.1 暖纸色板 */
+  --dt-palette-canvas: #f5f4ed;
+  --dt-palette-white: #faf9f5;
+  --dt-palette-ink: #141413;
+  --dt-palette-ink-2: #504e49;
+  --dt-palette-ink-3: #6b6a64;
+  --dt-palette-accent: #1b365d;
+  --dt-palette-accent-hover: #244470;
+  --dt-palette-bubble-out: #e4ecf5;
+  --dt-palette-bubble-in: #f0eee6;
+  --dt-palette-marker: #f6e3a1;
+
+  /* 1.2 用途语义 */
+  --dt-surface-canvas: var(--dt-palette-canvas);
+  --dt-surface-solid: var(--dt-palette-white);
+  --dt-text: var(--dt-palette-ink);
+  --dt-text-secondary: var(--dt-palette-ink-2);
+  --dt-text-tertiary: var(--dt-palette-ink-3);
+  --dt-accent: var(--dt-palette-accent);
+  --dt-accent-strong: var(--dt-palette-accent);
+  --dt-accent-strong-hover: var(--dt-palette-accent-hover);
+  --dt-accent-ink: var(--dt-palette-accent);
+  --dt-on-accent: #faf9f5;
+  --dt-hairline: #e8e6dc;
+  --dt-hairline-strong: #dedbcf;
+  --dt-overlay-hover: #eceae0;
+  --dt-overlay-track: #e8e6dc;
+  --dt-focus: rgb(27 54 93 / 70%);
+  --dt-bubble-out: var(--dt-palette-bubble-out);
+  --dt-bubble-in: var(--dt-palette-bubble-in);
+  --dt-selected-row: var(--dt-bubble-out);
+
+  /* 1.3 状态色 */
+  --dt-status-running: #1b365d;
+  --dt-status-running-text: #1b365d;
+  --dt-status-running-bg: #e4ecf5;
+  --dt-status-paused: #d9b65c;
+  --dt-status-paused-text: #524818;
+  --dt-status-paused-bg: #f4e1b7;
+  --dt-status-error: #c0685c;
+  --dt-status-error-text: #603c37;
+  --dt-status-error-bg: #fbdad4;
+  --dt-status-done: #6f9468;
+  --dt-status-done-text: #354f31;
+  --dt-status-done-bg: #d2eccf;
+
+  /* 1.4 Plop 四种贴纸填充色（仅用于贴纸、标签、便签、小人） */
+  --dt-fill-mustard: #e8c468;
+  --dt-fill-mint: #a9d3bb;
+  --dt-fill-pink: #f0b7b0;
+  --dt-fill-sky: #b9c6e4;
+  --dt-danger: #b9482f;
+  --dt-on-danger: #ffffff;
+
+  /* 小人专用色（仅用于 Mascot） */
+  --dt-mascot-hair: #d9a066;
+  --dt-mascot-jacket: #8f86c2;
+  --dt-mascot-grass: #3c7a55;
+  --dt-mascot-shadow: color-mix(in srgb, var(--dt-hand-ink) 18%, transparent);
+
+  /* 手绘线条、圆角与阴影 */
+  --dt-sketch-ink: var(--dt-accent);
+  --dt-hand-ink: var(--dt-sketch-ink);
+  --dt-hand-line: 2.5px;
+  --dt-hand-line-mid: 2.3px;
+  --dt-hand-line-control: 2px;
+  --dt-hand-line-hair: 1.5px;
+  --dt-selected-fill: var(--dt-fill-mustard);
+  --dt-on-selected: var(--dt-hand-ink);
+  --dt-on-fill: var(--dt-hand-ink);
+  --dt-sticker-paper: var(--dt-surface-solid);
+  --dt-sticker-rim: 3px;
+  --dt-sticker-shadow: color-mix(in srgb, var(--dt-hand-ink) 18%, transparent);
+  --dt-sticker-shadow-x: 4px;
+  --dt-sticker-shadow-y: 6px;
+  --dt-sticker-shadow-hover-x: 6px;
+  --dt-sticker-shadow-hover-y: 9px;
+  --dt-sticker-shadow-sm-x: 3px;
+  --dt-sticker-shadow-sm-y: 4px;
+  --dt-sticker-lift: 3px;
+  --dt-sticker-press: 0.95;
+
+  --dt-hatch-ink: color-mix(in srgb, var(--dt-accent) 60%, transparent);
+  --dt-shadow-hatch: repeating-linear-gradient(-45deg, var(--dt-hatch-ink) 0 2.2px, transparent 2.2px 5.6px);
+  --dt-shadow-hatch-x: 5px;
+  --dt-shadow-hatch-y: 7px;
+  --dt-shadow-hatch-opacity: 0.72;
+  --dt-wobble: url(#dt-wob1);
+
+  --dt-radius-inner: 4px;
+  --dt-radius-control: 8px;
+  --dt-radius-panel: 12px;
+  --dt-radius-pill: 999px;
+  --dt-radius-hand-box: 14px 10px 16px 11px / 11px 16px 10px 14px;
+  --dt-radius-hand-blob: 50% 46% 53% 48%;
+  --dt-radius-hand-tag: 10px 8px 11px 7px / 8px 11px 7px 10px;
+  --dt-radius-hand-note: 3px 4px 16px 4px / 4px 3px 18px 4px;
+  --dt-radius-hand-kbd: 7px 6px 8px 5px / 7px 6px 8px 5px;
+  --dt-radius-hand-bubble-in: 16px 13px 17px 5px / 13px 17px 12px 7px;
+  --dt-radius-hand-bubble-out: 13px 16px 5px 17px / 17px 13px 7px 12px;
+  --dt-radius-hand-btn-sm: 9px 7px 10px 6px / 7px 10px 6px 9px;
+  --dt-radius-hand-btn-sticker-sm: 12px 10px 13px 9px / 10px 13px 9px 12px;
+  --dt-radius-hand-btn-md: 11px 8px 13px 9px / 8px 13px 9px 11px;
+  --dt-radius-hand-btn-sticker-md: 14px 11px 16px 12px / 11px 16px 12px 14px;
+  --dt-radius-hand-btn-lg: 14px 10px 16px 11px / 10px 16px 11px 14px;
+  --dt-radius-hand-btn-sticker-lg: 17px 13px 19px 14px / 13px 19px 14px 17px;
+  --dt-kbd-shadow: 1.5px 2px 0 var(--dt-hand-ink);
+  --dt-highlighter: linear-gradient(transparent 18%, var(--dt-fill-mustard) 18% 90%, transparent 90%);
+  --dt-radius-hand-mark: 3px 6px 2px 5px / 3px 6px 2px 5px;
+  --dt-progress-stripe: repeating-linear-gradient(-45deg, transparent 0 3px, color-mix(in srgb, var(--dt-surface-solid) 30%, transparent) 3px 6px);
+  --dt-dialog-backdrop: color-mix(in srgb, var(--dt-surface-canvas) 78%, transparent);
+
+  /* 薄荷绿 5 阶热力图（分析页） */
+  --dt-heat-0: #efede4;
+  --dt-heat-1: #dff0e5;
+  --dt-heat-2: #b8dfc6;
+  --dt-heat-3: #7cbb95;
+  --dt-heat-4: #3f845e;
+
+  /* PlopUI AI 思考轨迹色（钴蓝 / 芥黄） */
+  --dt-plop-tl-ink: #2848d8;
+  --dt-plop-tl-ink-text: #1c2e8c;
+  --dt-plop-tl-mustard: #f6c445;
+  --dt-plop-tl-on-ink: #fffdf7;
+  --dt-plop-tl-thought-guide: color-mix(in srgb, var(--dt-plop-tl-ink) 30%, transparent);
+  --dt-plop-tl-chip-bg: color-mix(in srgb, var(--dt-plop-tl-ink) 8%, transparent);
+
+  /* 字体与间距（4px 网格） */
+  --dt-font: "抖忆圆体", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --dt-space-1: 4px;
+  --dt-space-2: 8px;
+  --dt-space-3: 12px;
+  --dt-space-4: 16px;
+  --dt-space-5: 20px;
+  --dt-space-6: 24px;
+  --dt-space-7: 28px;
+  --dt-space-8: 32px;
+  --dt-space-9: 40px;
+  --dt-space-10: 48px;
+  --dt-space-12: 64px;
+
+  /* 动效 */
+  --dt-dur-fast: 125ms;
+  --dt-dur-med: 240ms;
+  --dt-dur-slow: 380ms;
+  --dt-dur-spring: 500ms;
+  --dt-dur-spring-short: 350ms;
+  --dt-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dt-ease-spring: cubic-bezier(0.28, 1.75, 0.5, 1);
+  --dt-ease-squish: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  /* PlopUI 粒子配色映射 */
+  --plop-ink: var(--dt-hand-ink);
+  --plop-paper: var(--dt-surface-solid);
+  --plop-mustard: var(--dt-fill-mustard);
+  --plop-bubblegum: var(--dt-fill-pink);
+  --plop-tomato: var(--dt-danger);
+  --plop-periwinkle: var(--dt-fill-sky);
+  --plop-mint: var(--dt-fill-mint);
+  --plop-ink-soft: var(--dt-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dt-wobble: none;
+    --dt-ease-spring: linear;
+    --dt-dur-spring: 0ms;
+    --dt-dur-spring-short: 0ms;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--dt-surface-canvas);
+  color: var(--dt-text);
+  font-family: var(--dt-font);
+  font-synthesis: none;
+  font-variant-ligatures: none;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--dt-surface-canvas);
+  color: var(--dt-text);
+  font-size: 15px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dt-focus);
+  outline-offset: 2px;
+}
+
+.dt-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
