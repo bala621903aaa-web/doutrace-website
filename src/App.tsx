@@ -71,7 +71,7 @@ const FEATURES: readonly FeatureItem[] = [
 const FAQS = [
   {
     q: '现在可以下载正式安装包吗？',
-    a: '目前抖忆处于 v0.3.0 内测打磨与真实环境验收阶段，尚未发布公开的一键安装包。全部代码已在 GitHub 公开（bala621903aaa-web/Doutrace），欢迎先关注仓库或按开发文档在本地离线体验；通过正式发布门禁后，会第一时间在 doutrace.top 与 GitHub Releases 放出 Windows 安装包。'
+    a: '目前抖忆处于 v0.3.0 内测打磨与真实环境验收阶段，尚未发布公开的一键安装包。待全部离线归档、媒体校验与安全边界门禁通过后，会第一时间在 doutrace.top 开放 Windows 安装包下载；如需内测交流，欢迎直接发邮件联系作者。'
   },
   {
     q: '为什么需要通过独立 Chrome / Edge 登录，而不是直接输入账号密码？',
@@ -87,11 +87,11 @@ const FAQS = [
   },
   {
     q: '抖忆是抖音官方推出的工具吗？',
-    a: '不是。抖忆（DouTrace）是由独立开发者打造的开源个人桌面工具，与抖音及字节跳动无任何隶属或官方合作关系。工具严格保持只读设计，绝不会代你发送消息，仅供个人合法备份和查阅自有聊天记录。'
+    a: '不是。抖忆（DouTrace）是由独立开发者打造的个人桌面工具，与抖音及字节跳动无任何隶属或官方合作关系。工具严格保持只读设计，绝不会代你发送消息，仅供个人合法备份和查阅自有聊天记录。'
   },
   {
     q: '是否支持 macOS 或手机端？',
-    a: '当前版本专注 Windows 10 / 11（x64）桌面端体验，暂无手机端或 macOS 正式包计划。后续若有跨平台进展，会在 GitHub 仓库与本页同步说明。'
+    a: '当前版本专注 Windows 10 / 11（x64）桌面端体验，暂无手机端或 macOS 正式包计划。后续若有跨平台进展，会在 doutrace.top 本页同步说明。'
   }
 ] as const;
 
@@ -141,12 +141,11 @@ export function App() {
               <span>按压音效</span>
             </button>
             <StickerButton
-              label="GitHub"
+              label="联系作者"
               variant="secondary"
               size="sm"
-              href={SITE_CONFIG.githubUrl}
-              external
-              icon={<Icon name="github" size={15} />}
+              href={`mailto:${SITE_CONFIG.contactEmail}`}
+              icon={<Icon name="mail" size={15} />}
             />
           </div>
         </div>
@@ -182,20 +181,18 @@ export function App() {
                   onClick={() => setBetaOpen(true)}
                 />
                 <StickerButton
-                  label="查看 GitHub 源码"
-                  variant="mustard"
-                  size="lg"
-                  href={SITE_CONFIG.githubUrl}
-                  external
-                  icon={<Icon name="github" size={16} />}
-                  iconAfter={<Icon name="arrowRight" size={15} />}
-                />
-                <StickerButton
                   label="试玩界面预览"
-                  variant="secondary"
+                  variant="mustard"
                   size="lg"
                   href="#preview"
                   iconAfter={<Icon name="arrowDown" size={15} />}
+                />
+                <StickerButton
+                  label="联系与反馈"
+                  variant="secondary"
+                  size="lg"
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  icon={<Icon name="mail" size={15} />}
                 />
               </div>
 
@@ -207,7 +204,7 @@ export function App() {
                   <Icon name="shield" size={14} /> 严格只读 · 零自动发送
                 </span>
                 <span>
-                  <Icon name="github" size={14} /> 开源代码可审查
+                  <Icon name="lock" size={14} /> 独立浏览器隔离登录
                 </span>
               </div>
             </div>
@@ -315,7 +312,7 @@ export function App() {
                       <Icon name="check" size={13} />
                     </span>
                     <span>
-                      <strong>Electron 安全隔离：</strong>主进程与渲染层保持沙箱隔离与受限窄 IPC，并公开源码供随时核对。
+                      <strong>Electron 安全隔离：</strong>主进程与渲染层保持沙箱隔离与受限窄 IPC，不向网页暴露任意文件系统或数据库访问接口。
                     </span>
                   </li>
                 </ul>
@@ -435,19 +432,18 @@ export function App() {
                 <div>
                   <h2>欢迎关注抖忆的开发与发布动态</h2>
                   <p>
-                    首个通过完整验收的 Windows 正式版将在 {SITE_CONFIG.domain} 与 GitHub Releases 同步发布。
+                    首个通过完整验收的 Windows 正式版将在 {SITE_CONFIG.domain} 第一时间开放下载。
                   </p>
                 </div>
               </div>
               <div className="cta-card__actions">
                 <StickerButton
-                  label="查看 GitHub 仓库"
+                  label="查看内测说明"
                   variant="mustard"
                   size="lg"
-                  href={SITE_CONFIG.githubUrl}
-                  external
                   burst="stars"
-                  icon={<Icon name="github" size={16} />}
+                  onClick={() => setBetaOpen(true)}
+                  iconAfter={<Icon name="arrowRight" size={15} />}
                 />
                 <StickerButton
                   label="联系与反馈"
@@ -474,18 +470,14 @@ export function App() {
                 <Tag tone="paper">{SITE_CONFIG.version}</Tag>
               </div>
               <p className="footer-disclaimer">
-                抖忆（DouTrace）为独立开源个人桌面工具，与抖音及字节跳动无任何官方关联，仅供个人合法归档与查阅自有聊天记录。
+                抖忆（DouTrace）为独立开发者打造的个人桌面工具，与抖音及字节跳动无任何官方关联，仅供个人合法归档与查阅自有聊天记录。
               </p>
             </div>
 
             <div className="footer-links">
-              <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">
-                <Icon name="github" size={15} />
-                <span>GitHub 源码</span>
-              </a>
-              <a href={SITE_CONFIG.issuesUrl} target="_blank" rel="noopener noreferrer">
-                <span>问题反馈</span>
-              </a>
+              <a href="#preview">界面预览</a>
+              <a href="#privacy">本机隐私</a>
+              <a href="#faq">常见问题</a>
               <a href={`mailto:${SITE_CONFIG.contactEmail}`}>
                 <Icon name="mail" size={15} />
                 <span>{SITE_CONFIG.contactEmail}</span>

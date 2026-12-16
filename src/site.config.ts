@@ -10,8 +10,6 @@ export const SITE_CONFIG = {
   version: 'v0.3.0',
   releaseStatus: '内测开发中 · 即将发布',
   platform: 'Windows 10 / 11 (x64)',
-  githubUrl: 'https://github.com/bala621903aaa-web/Doutrace',
-  issuesUrl: 'https://github.com/bala621903aaa-web/Doutrace/issues',
   contactEmail: 'bala621903aaa@gmail.com',
 
   /**

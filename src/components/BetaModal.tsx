@@ -45,31 +45,24 @@ export function BetaModal({ open, onClose }: { open: boolean; onClose: () => voi
           </p>
           <ul className="beta-list">
             <li>
-              <strong>开源透明：</strong>全部桌面端代码已公开托管于 GitHub，欢迎 Star 关注或翻阅架构与测试文档。
+              <strong>本机优先：</strong>聊天记录、媒体附件与检索索引全程落盘在你的本机硬盘，不做云端中转。
             </li>
             <li>
-              <strong>发布通知：</strong>首个通过完整发布门禁的 Windows（x64）正式版将在 <code>{SITE_CONFIG.domain}</code> 与 GitHub Releases 同步放出。
+              <strong>发布通知：</strong>首个通过完整发布门禁的 Windows（x64）正式版将在 <code>{SITE_CONFIG.domain}</code> 第一时间开放下载。
             </li>
             <li>
-              <strong>联系交流：</strong>如果你有需求建议或内测反馈，可直接提 Issue 或发邮件联系作者。
+              <strong>联系交流：</strong>如果你有需求建议、内测申请或使用反馈，欢迎直接发邮件联系作者。
             </li>
           </ul>
         </div>
 
         <div className="beta-panel__foot">
           <StickerButton
-            label="前往 GitHub 关注"
-            variant="mustard"
-            href={SITE_CONFIG.githubUrl}
-            external
-            icon={<Icon name="github" size={16} />}
-            iconAfter={<Icon name="arrowRight" size={15} />}
-          />
-          <StickerButton
             label="邮件联系作者"
-            variant="sky"
+            variant="mustard"
             href={`mailto:${SITE_CONFIG.contactEmail}`}
             icon={<Icon name="mail" size={15} />}
+            iconAfter={<Icon name="arrowRight" size={15} />}
           />
           <StickerButton label="知道了" variant="secondary" onClick={onClose} />
         </div>
