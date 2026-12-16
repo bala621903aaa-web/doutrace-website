@@ -1,60 +1,261 @@
-name: Deploy to Tencent Cloud Server
+name: Deploy to Tencent Cloud (production)
+
+# Production deployment for https://doutrace.top.
+#
+# Flow: build (type-check + Vite build + dist/ hygiene scan) -> deploy
+# (tar dist, push it over SSH stdin to the forced-command receiver, verify the
+# live HTTPS endpoint, roll back automatically if verification fails).
+#
+# The server never receives a shell command: `ssh host "deploy <sha>"` is handed
+# to /usr/local/libexec/doutrace-deploy.py by authorized_keys, which only
+# understands `deploy <sha>` and `rollback <sha>`.
 
 on:
-  workflow_dispatch:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+# Least privilege: the deploy job only needs to read the repository.
+permissions:
+  contents: read
+
+# Strictly serialise production deploys; never cancel one in flight.
+concurrency:
+  group: doutrace-production
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: "22"
+  PRODUCTION_REF: refs/heads/main
 
 jobs:
-  build-and-deploy:
+  build:
+    name: Build static site
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
+      - name: Require the main branch for production builds
+        run: |
+          set -euo pipefail
+          if [ "${GITHUB_REF}" != "${PRODUCTION_REF}" ]; then
+            echo "::error::production deploys are only allowed from ${PRODUCTION_REF} (got ${GITHUB_REF})"
+            exit 1
+          fi
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: ${{ env.NODE_VERSION }}
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Type-check and build static site
+      - name: Type-check
+        run: npm run check
+
+      - name: Test the deploy receiver (tar safety + rollback + workflow contract)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build static site
         run: npm run build
 
-      - name: Check if Tencent Cloud deploy secrets are configured
-        id: check_secrets
-        env:
-          TENCENT_HOST: ${{ secrets.TENCENT_HOST }}
-          TENCENT_USER: ${{ secrets.TENCENT_USER }}
-          TENCENT_SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
+      - name: Write dist/release.json
         run: |
-          if [ -n "$TENCENT_HOST" ] && [ -n "$TENCENT_USER" ] && [ -n "$TENCENT_SSH_KEY" ]; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "Tencent Cloud SSH secrets not configured yet (expected during ICP filing phase). Build passed; skipping server sync."
+          set -euo pipefail
+          node -e 'const fs=require("fs");const p={sha:process.env.GITHUB_SHA,ref:process.env.GITHUB_REF,runId:process.env.GITHUB_RUN_ID,builtAt:new Date().toISOString()};fs.writeFileSync("dist/release.json",JSON.stringify(p,null,2)+"\n");'
+          test -s dist/release.json
+
+      - name: Scan dist/ for secrets, symlinks and installers
+        run: |
+          set -euo pipefail
+          ls dist/index.html >/dev/null
+
+          links=$(find dist -type l -print)
+          if [ -n "$links" ]; then
+            echo "::error::dist/ must not contain symlinks"
+            echo "$links"
+            exit 1
           fi
 
-      - name: Sync dist/ to Tencent Cloud server
-        if: steps.check_secrets.outputs.ready == 'true'
+          bad=$(find dist \( \
+              -name '.*' -o -name '*.env' -o -name '*.env.*' \
+              -o -name '*.key' -o -name '*.pem' -o -name '*.crt' -o -name '*.p12' \
+              -o -name '*.pfx' -o -name '*.jks' -o -name '*.ppk' \
+              -o -name '*.exe' -o -name '*.msi' -o -name '*.dmg' -o -name '*.pkg' \
+              -o -name '*.apk' -o -name '*.ipa' -o -name '*.deb' -o -name '*.rpm' \
+              -o -name '*.jar' -o -name '*.zip' -o -name '*.7z' -o -name '*.rar' \
+              -o -name '*.tar' -o -name '*.gz' -o -name '*.tgz' -o -name '*.map' \
+              -o -name '*.dll' -o -name '*.so' -o -name '*.db' -o -name '*.sqlite' \
+              -o -name 'id_rsa*' -o -name 'id_ed25519*' -o -name 'authorized_keys' \
+              -o -name 'known_hosts' \
+            \) -print)
+          if [ -n "$bad" ]; then
+            echo "::error::dist/ contains files that must never be published"
+            echo "$bad"
+            exit 1
+          fi
+
+          if grep -rIl -E 'BEGIN [A-Z ]*PRIVATE KEY|ssh-rsa AAAA|ssh-ed25519 AAAA' dist; then
+            echo "::error::dist/ contains key material"
+            exit 1
+          fi
+
+          echo "dist/ hygiene check passed:"
+          find dist -type f | sort
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Tencent Cloud
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download build output
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+
+      - name: Require deploy secrets
+        id: secrets
         env:
           TENCENT_HOST: ${{ secrets.TENCENT_HOST }}
           TENCENT_USER: ${{ secrets.TENCENT_USER }}
           TENCENT_PORT: ${{ secrets.TENCENT_PORT }}
           TENCENT_SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
-          TENCENT_REMOTE_DIR: ${{ secrets.TENCENT_REMOTE_DIR }}
+          TENCENT_KNOWN_HOSTS: ${{ secrets.TENCENT_KNOWN_HOSTS }}
         run: |
-          mkdir -p ~/.ssh
-          printf '%s\n' "$TENCENT_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          PORT="${TENCENT_PORT:-22}"
-          REMOTE_DIR="${TENCENT_REMOTE_DIR:-/var/www/doutrace}"
-          ssh-keyscan -p "$PORT" -H "$TENCENT_HOST" >> ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy_key -p "$PORT" "$TENCENT_USER@$TENCENT_HOST" "mkdir -p '$REMOTE_DIR'"
-          rsync -avz --delete \
-            -e "ssh -i ~/.ssh/deploy_key -p $PORT" \
-            dist/ "$TENCENT_USER@$TENCENT_HOST:$REMOTE_DIR/"
+          set -euo pipefail
+          missing=""
+          [ -n "$TENCENT_HOST" ] || missing="$missing TENCENT_HOST"
+          [ -n "$TENCENT_USER" ] || missing="$missing TENCENT_USER"
+          [ -n "$TENCENT_SSH_KEY" ] || missing="$missing TENCENT_SSH_KEY"
+          [ -n "$TENCENT_KNOWN_HOSTS" ] || missing="$missing TENCENT_KNOWN_HOSTS"
+          if [ -n "$missing" ]; then
+            echo "::error::missing deployment secrets:$missing"
+            exit 1
+          fi
+          port="${TENCENT_PORT:-22}"
+          case "$port" in
+            ''|*[!0-9]*) echo "::error::TENCENT_PORT must be a numeric port"; exit 1 ;;
+          esac
+          echo "port=$port" >> "$GITHUB_OUTPUT"
+
+      - name: Package and deploy over SSH stdin
+        env:
+          TENCENT_HOST: ${{ secrets.TENCENT_HOST }}
+          TENCENT_USER: ${{ secrets.TENCENT_USER }}
+          TENCENT_SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
+          TENCENT_KNOWN_HOSTS: ${{ secrets.TENCENT_KNOWN_HOSTS }}
+          PORT: ${{ steps.secrets.outputs.port }}
+        run: |
+          set -euo pipefail
+          umask 077
+
+          # The artifact must be the built site for exactly this commit.
+          test -f dist/index.html
+          if ! grep -q "\"sha\": \"${{ github.sha }}\"" dist/release.json; then
+            echo "::error::dist/release.json does not match ${{ github.sha }}"
+            exit 1
+          fi
+
+          key="$RUNNER_TEMP/deploy_key"
+          known="$RUNNER_TEMP/known_hosts"
+          tarball="$RUNNER_TEMP/release.tar.gz"
+          cleanup() { rm -f "$key" "$known" "$tarball"; }
+          trap cleanup EXIT
+
+          printf '%s\n' "$TENCENT_SSH_KEY" > "$key"
+          printf '%s\n' "$TENCENT_KNOWN_HOSTS" > "$known"
+          chmod 600 "$key" "$known"
+
+          tar -C dist -czf "$tarball" .
+
+          ssh -i "$key" -p "$PORT" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o PreferredAuthentications=publickey \
+            -o PasswordAuthentication=no \
+            -o UserKnownHostsFile="$known" \
+            -o GlobalKnownHostsFile=/dev/null \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 \
+            -o ServerAliveInterval=15 \
+            "${TENCENT_USER}@${TENCENT_HOST}" "deploy ${{ github.sha }}" < "$tarball"
+
+      - name: Verify production HTTPS endpoints
+        id: verify
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          body=$(curl -fsS --proto '=https' --tlsv1.2 --max-time 20 \
+            https://doutrace.top/release.json)
+          live_sha=$(printf '%s' "$body" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("sha",""))')
+          echo "live release.json sha: ${live_sha}"
+          if [ "$live_sha" != "$EXPECTED_SHA" ]; then
+            echo "::error::live sha ${live_sha} does not match ${EXPECTED_SHA}"
+            exit 1
+          fi
+
+          index_code=$(curl -sS -o /dev/null -w '%{http_code}' --proto '=https' \
+            --tlsv1.2 --max-time 20 https://doutrace.top/)
+          if [ "$index_code" != "200" ]; then
+            echo "::error::https://doutrace.top/ returned ${index_code}"
+            exit 1
+          fi
+
+          redirect=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' \
+            --proto '=https' --tlsv1.2 --max-time 20 https://www.doutrace.top/)
+          case "$redirect" in
+            "301 https://doutrace.top/"*) echo "www redirect ok: ${redirect}" ;;
+            *) echo "::error::https://www.doutrace.top/ returned '${redirect}'"; exit 1 ;;
+          esac
+
+      - name: Roll back to the previous release
+        if: steps.verify.outcome == 'failure'
+        env:
+          TENCENT_HOST: ${{ secrets.TENCENT_HOST }}
+          TENCENT_USER: ${{ secrets.TENCENT_USER }}
+          TENCENT_SSH_KEY: ${{ secrets.TENCENT_SSH_KEY }}
+          TENCENT_KNOWN_HOSTS: ${{ secrets.TENCENT_KNOWN_HOSTS }}
+          PORT: ${{ steps.secrets.outputs.port }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/deploy_key"
+          known="$RUNNER_TEMP/known_hosts"
+          cleanup() { rm -f "$key" "$known"; }
+          trap cleanup EXIT
+
+          printf '%s\n' "$TENCENT_SSH_KEY" > "$key"
+          printf '%s\n' "$TENCENT_KNOWN_HOSTS" > "$known"
+          chmod 600 "$key" "$known"
+
+          echo "::warning::verification failed, rolling back ${{ github.sha }}"
+          ssh -i "$key" -p "$PORT" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o PreferredAuthentications=publickey \
+            -o PasswordAuthentication=no \
+            -o UserKnownHostsFile="$known" \
+            -o GlobalKnownHostsFile=/dev/null \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 \
+            -o ServerAliveInterval=15 \
+            "${TENCENT_USER}@${TENCENT_HOST}" "rollback ${{ github.sha }}"
+
+          echo "::error::deployment verification failed; previous release restored"
+          exit 1
