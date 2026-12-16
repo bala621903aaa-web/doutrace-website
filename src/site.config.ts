@@ -16,11 +16,11 @@ export const SITE_CONFIG = {
 
   /**
    * 备案信息（过审后填写，留空时不渲染虚假备案号）：
-   * - icpNumber 示例：'粤ICP备2026XXXXXX号-1'
-   * - mpsNumber 示例：'粤公网安备 44010002XXXXXX号'
-   * - mpsCode 示例：'44010002XXXXXX'（公安联网备案详情页 URL 参数）
+   * - icpNumber：工信部 ICP 备案号
+   * - mpsNumber 示例：'苏公网安备 32XXXXXXXXXXXX号'
+   * - mpsCode 示例：'32XXXXXXXXXXXX'（公安联网备案详情页 URL 参数）
    */
-  icpNumber: '',
+  icpNumber: '苏ICP备2026040059号-2',
   icpUrl: 'https://beian.miit.gov.cn/',
   mpsNumber: '',
   mpsCode: ''
