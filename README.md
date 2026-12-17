@@ -3,7 +3,7 @@
 抖忆（DouTrace）桌面端官方产品介绍站，完整沿用桌面端「暖纸 · Plop 手绘」视觉体系、自有字体「抖忆圆体」（改自 Maple Mono CN）与 Sketchpop（均遵循 SIL OFL 1.1），以及品牌小人「汉堡」与「嘟嘟」。
 
 - 线上域名：`https://doutrace.top`（ICP 备案号：`苏ICP备2026040059号-2`）
-- 联系邮箱：`bala621903aaa@gmail.com`
+- 联系邮箱：`buxizhou666@gmail.com`
 
 ## 本地开发
 

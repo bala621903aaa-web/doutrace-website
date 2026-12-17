@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   version: 'v0.3.0',
   releaseStatus: '内测开发中 · 即将发布',
   platform: 'Windows 10 / 11 (x64)',
-  contactEmail: 'bala621903aaa@gmail.com',
+  contactEmail: 'buxizhou666@gmail.com',
 
   /**
    * 备案信息（过审后填写，留空时不渲染虚假备案号）：
