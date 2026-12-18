@@ -1,4 +1,4 @@
-"""生成面向官网首屏优化的「抖忆圆体」Web 字体子集（遵循 SIL OFL 1.1）。
+"""生成面向官网首屏优化的「DouTrace Round」Web 字体子集（遵循 SIL OFL 1.1）。
 
 用法（需要 uv）：
     uv run --with fonttools --with brotli python scripts/subset-fonts.py --regular-src <DouTraceRound-Regular.woff2> --bold-src <DouTraceRound-Bold-subset.woff2>
@@ -15,7 +15,7 @@ OUT_DIR = ROOT / 'public' / 'fonts'
 
 EXTRA_CHARS = (
     '京津沪渝冀豫云辽黑湘皖鲁新苏浙赣鄂桂甘晋蒙陕吉闽贵粤青藏川宁琼港澳台'
-    'ICP备公网安号版权所有抖忆聊天记录归档离线搜索分析导出媒体语音图片视频'
+    'ICP备公网安号版权所有聊天记录归档离线搜索分析导出媒体语音图片视频'
     '周末咖啡火锅落日胶片晚安开心朋友电影音乐旅行相册原图备份迁移电脑安装'
     '，。！？、；：""''（）【】《》「」『』—…·～″→↓×©0123456789'
 )

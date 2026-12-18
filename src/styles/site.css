@@ -1,5 +1,5 @@
 /*
- * 抖忆 DouTrace 官网整体排版与版块样式（暖纸底 + 油墨细线 + 手绘纸片，克制留白）。
+ * DouTrace 官网整体排版与版块样式（暖纸底 + 油墨细线 + 手绘纸片，克制留白）。
  */
 
 .site-shell {
@@ -585,11 +585,14 @@
   display: grid;
   place-items: center;
   padding: 20px;
+  overflow-y: auto;
   background: var(--dt-dialog-backdrop);
 }
 
 .beta-panel {
   width: min(560px, 100%);
+  max-width: 100%;
+  min-width: 0;
   padding: 24px 26px;
   display: grid;
   gap: 18px;
@@ -606,6 +609,11 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
+}
+
+.beta-panel__brand > div {
+  min-width: 0;
 }
 
 .beta-panel__brand h3 {
@@ -617,6 +625,7 @@
 .beta-close {
   display: inline-grid;
   place-items: center;
+  flex-shrink: 0;
   width: 34px;
   height: 34px;
   border: 2px solid var(--dt-hand-ink);
@@ -713,5 +722,23 @@
   .cta-card__left {
     flex-direction: column;
     align-items: flex-start;
+  }
+  .beta-backdrop {
+    padding: 14px;
+  }
+  .beta-panel {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+  .beta-panel__brand {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .beta-panel__brand .dt-tag {
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .beta-panel__brand h3 {
+    font-size: 18px;
   }
 }

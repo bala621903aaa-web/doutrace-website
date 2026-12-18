@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "抖忆 DouTrace 官方产品介绍站（暖纸 · Plop 手绘设计体系）",
+  "description": "DouTrace 产品介绍站（暖纸 · Plop 手绘设计体系）",
   "scripts": {
     "dev": "vite",
     "check": "tsc --noEmit",

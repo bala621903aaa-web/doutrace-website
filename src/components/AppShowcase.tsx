@@ -57,13 +57,13 @@ const CONTACTS: readonly DemoContact[] = [
         id: 'm2',
         sender: 'me',
         time: '18:16',
-        text: '快拍一张发我！我顺便把去年那几段聊天和照片也都整理进抖忆档案了。'
+        text: '快拍一张发我！我顺便把去年那几段聊天和照片也都整理进 DouTrace 档案了。'
       },
       {
         id: 'm3',
         sender: 'peer',
         time: '18:17',
-        quote: { author: '我', text: '快拍一张发我！我顺便把去年那几段聊天和照片也都整理进抖忆档案了。' },
+        quote: { author: '我', text: '快拍一张发我！我顺便把去年那几段聊天和照片也都整理进 DouTrace 档案了。' },
         text: '江边那张落日照我存进相册啦，等下把原图也传给你，记得收好～'
       },
       {
@@ -316,7 +316,7 @@ export function AppShowcase() {
               像翻一本本机手账，安静地重读每一段对话
             </h2>
             <p className="section-desc">
-              直接复用抖忆桌面端「暖纸 · Plop 手绘」界面语言。点击下方左侧导航或标签，体验聊天搜索、薄荷热力图、AI 原文引用与批量导出工作台。
+              用虚构对话试试搜索、互动热力图、AI 引用和导出预览。
             </p>
           </div>
           <div className="showcase-quick-tabs" role="tablist" aria-label="界面模块切换">
@@ -337,15 +337,13 @@ export function AppShowcase() {
         </div>
 
         {/* 桌面端模拟窗口 */}
-        <div className="sc-window dt-hatch" aria-label="抖忆桌面端界面仿真窗口">
+        <div className="sc-window dt-hatch" aria-label="DouTrace 桌面端界面仿真窗口">
           <div className="sc-window__chrome">
           {/* 单一全宽 Windows TitleBar */}
           <div className="sc-titlebar">
             <div className="sc-titlebar__brand">
               <BurgerMark size={20} />
               <DouTraceWordmark height={18} />
-              <span className="sc-titlebar__sep" aria-hidden="true">·</span>
-              <span className="sc-titlebar__en">DouTrace</span>
               <Tag tone="mint">本机只读</Tag>
             </div>
             <div className="sc-titlebar__controls" aria-hidden="true">
@@ -480,7 +478,7 @@ export function AppShowcase() {
                     </div>
 
                     <div className="sc-reader__foot">
-                      <span>聊天档案严格只读，无发送输入栏 · 不会向抖音发送任何消息</span>
+                      <span>只读演示 · 虚构对话</span>
                       <Tag tone="mustard">220ms 荧光笔检索</Tag>
                     </div>
                   </div>
@@ -511,7 +509,7 @@ export function AppShowcase() {
                         </button>
                       ))}
                     </div>
-                    <span className="sc-analysis__meta">纯本地 SQLite 实数计算 · 零虚线手账布局</span>
+                    <span className="sc-analysis__meta">示例数据 · 本地统计预览</span>
                   </div>
 
                   {analysisTab === 'overview' && (
@@ -661,7 +659,7 @@ export function AppShowcase() {
                       <div className="sc-journey__aside">
                         <Dudu decorative wobble size={86} />
                         <strong>小满 · 286 天火花长卷</strong>
-                        <p>每一处回忆节点都关联归档日期与真实原话，点击右侧节点查看当时的对话。</p>
+                        <p>点选右侧节点，查看示例对话中的原话。</p>
                         <div className="sc-quote-pop">
                           <Tag tone="mint">{JOURNEY_NODES[selectedJourneyIdx].date}</Tag>
                           <p>{JOURNEY_NODES[selectedJourneyIdx].quote}</p>
@@ -719,19 +717,19 @@ export function AppShowcase() {
                       ))}
                     </div>
                     <p className="sc-ai__boundary">
-                      默认不上传任何数据；仅在你自行配置模型并显式确认该联系人授权后，才发起受限范围检索。
+                      此处为预设示例。桌面端使用远程 AI 时，聊天内容可能发送给第三方。
                     </p>
                   </div>
 
                   <div className="sc-ai__assistant">
                     <div className="sc-ai__pane-head">
-                      <strong>AI 洞察 · 本地记忆检索</strong>
+                      <strong>AI 洞察 · 示例回答</strong>
                       <Tag tone="mint">可溯源引用</Tag>
                     </div>
                     <div className="sc-timeline">
                       <div className="sc-tl-step is-done">
                         <span className="sc-tl-dot" />
-                        <span>混合检索本地 SQLite 向量索引（覆盖全年 12 个月份）</span>
+                        <span>回看示例档案中的全年对话</span>
                       </div>
                       <div className="sc-tl-step is-done">
                         <span className="sc-tl-dot" />
@@ -874,7 +872,7 @@ export function AppShowcase() {
                     <div className="sc-export__task-foot">
                       <span>
                         输出：{exportFormat === 'archive-zip' ? '完整归档' : exportFormat === 'markdown' ? 'Markdown' : 'Excel'}（
-                        {exportDelivery === 'zip' ? 'ZIP 压缩包' : '本地文件夹'}），如实附带历史范围与附件完整度清单。
+                        {exportDelivery === 'zip' ? 'ZIP 压缩包' : '本地文件夹'}），支持常规导出与可选脱敏导出，并如实附带历史范围与附件完整度清单。
                       </span>
                       <StickerButton
                         label={exporting ? '正在打包…' : '试跑导出进度'}
@@ -892,7 +890,7 @@ export function AppShowcase() {
         </div>
 
         <p className="sc-footnote">
-          注：以上为无隐私合成数据的交互演示，还原抖忆 {`v0.3.0`} 桌面端的暖纸手绘结构与功能范围；实际使用中所有数据均只存于你的本机硬盘。
+          本页使用虚构数据，AI 回答为预设示例。桌面开发版的同步和远程分析可能联网，详见下方数据与隐私说明。
         </p>
       </div>
     </section>

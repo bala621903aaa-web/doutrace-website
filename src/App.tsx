@@ -25,43 +25,43 @@ interface FeatureItem {
 
 const FEATURES: readonly FeatureItem[] = [
   {
-    title: '独立浏览器隔离采集',
-    desc: '由桌面应用启动独立的 Chrome 或 Edge 环境正常登录并选择私聊，不读取你日常浏览器的配置与 Cookie，支持分批落盘、随时暂停与断点续采。',
-    tag: '可恢复游标',
+    title: '聊天归档开发预览',
+    desc: '独立窗口登录后，需先确认同步范围（最近 7 天、自定义联系人或全部可用对话）及是否保存媒体附件，方可后台增量同步；遇平台验证、限流或拒访会自动停止。本站仅提供虚构数据演示。',
+    tag: '联网同步',
     tone: 'sky',
     icon: 'lock'
   },
   {
     title: '只读聊天档案与检索',
-    desc: '按账号与会话严格隔离，内置 220ms 荧光笔即时搜索、月历跳日顺延加载、引用原话定位、极简语音条与独立图片查看器，按 Ctrl K 随时找人。',
+    desc: '按账号和会话整理档案。用关键词找回一句话，按日期翻到那一天，或从引用跳回上下文。',
     tag: '只读阅读',
     tone: 'mustard',
     icon: 'chat'
   },
   {
-    title: '纯本地实数聊天分析',
-    desc: '直接基于本机 SQLite 统计：7×24 薄荷绿活跃热力图、近 14 个月互动柱状图、6 小时回复中位数、Jieba 高频词贴纸与可追溯的 S 形聊天旅程。',
+    title: '本地互动统计',
+    desc: '从已保存的消息里，看看你们常在哪个时段聊天，哪几个月聊得最多，还有哪些词反复出现。',
     tag: '三标签手账',
     tone: 'mint',
     icon: 'analysis'
   },
   {
     title: '带原文引用的 AI 洞察',
-    desc: '按联系人隔离的混合向量检索与背景记忆整理，展示清晰思考轨迹；每条回答均附持久消息 ID 引用，一键跳回原话。默认关闭，需自主配置模型后启用。',
-    tag: '按需开启',
+    desc: '支持自配正规官方 API、自定义兼容接口（OpenAI 兼容 / Anthropic / Gemini 协议与自定义 Base URL）或本机模型，从回答跳回原文上下文。单次问答与按联系人开启的后台整理分别授权，远程向量化与后台整理默认关闭，详见下方隐私说明。',
+    tag: '可能联网',
     tone: 'pink',
     icon: 'sparkle'
   },
   {
-    title: '独立媒体库与附件续补',
-    desc: '将归档中的图片、视频与语音按月份和类型集中呈现，如实标出已保存与未保存状态，支持按需批量补全未下载附件，不阻塞文字档案查阅。',
+    title: '按月浏览媒体',
+    desc: '按月份和类型翻看已保存的图片、视频和语音。桌面端不解密受保护或加密视频，也不拦截播放器流媒体；暂不可保存的附件会诚实显示离线占位提示。',
     tag: '媒体管理',
     tone: 'sky',
     icon: 'media'
   },
   {
-    title: '多联系人多格式导出',
-    desc: '一次勾选同账号下多位联系人批量导出，自由组合「完整归档 / Markdown / Excel」与「文件夹 / ZIP」，并附带历史范围与附件完整度清单。',
+    title: '导出个人档案',
+    desc: '支持文件夹或 ZIP 输出完整归档、Markdown 或 Excel，并提供可选脱敏导出（实体媒体不会自动打码）。分享前请先检查内容并取得必要授权。',
     tag: '通用格式',
     tone: 'mustard',
     icon: 'export'
@@ -71,27 +71,27 @@ const FEATURES: readonly FeatureItem[] = [
 const FAQS = [
   {
     q: '现在可以下载正式安装包吗？',
-    a: '目前抖忆处于 v0.3.0 内测打磨与真实环境验收阶段，尚未发布公开的一键安装包。待全部离线归档、媒体校验与安全边界门禁通过后，会第一时间在 doutrace.top 开放 Windows 安装包下载；如需内测交流，欢迎直接发邮件联系作者。'
+    a: 'DouTrace 仍在开发中，本站不提供安装包或内测申请。页面展示的是设计和功能预览，发布范围与时间尚未确定。'
   },
   {
-    q: '为什么需要通过独立 Chrome / Edge 登录，而不是直接输入账号密码？',
-    a: '抖忆不会向你索要抖音密码，也不会去读取你日常浏览器的配置和 Cookie。应用只启动一个独立的浏览器窗口，由你本人在官方页面正常扫码或登录，并手动选定需要归档的私聊，登录态不会进入导出档案。'
+    q: '网页演示会连接我的抖音账号吗？',
+    a: '演示使用虚构的联系人和对话，无需登录。桌面开发版另有独立浏览器登录与同步能力，开启同步前须由用户显式确认范围（最近 7 天 / 自定义联系人 / 全部可用对话）及媒体附件选项；支持随时停止、为单个联系人排除或恢复后续自动同步，遇到平台验证、限流或权限不足时会自动硬停。'
   },
   {
-    q: '聊天记录、图片和备注都保存在哪里？换电脑方便迁移吗？',
-    a: '全部消息与附件默认保存在你的本机自定义存储目录（SQLite 数据库 + 媒体文件夹），分组、置顶、备注等整理信息独立存于本机 shelf.json，互不污染。换电脑或备份时只需拷贝存储目录或直接导出完整归档 ZIP 即可。'
+    q: '退出账号后，本地记录还在吗？怎么删除本地数据？',
+    a: '退出登录（设置 → 抖音账号）仅清理浏览器登录会话，不会自动清空已保存的本地档案。各项细粒度删除入口分别位于对应界面：聊天正文内可删除单条消息（记录防回流墓碑，并可单独勾选是否关联清理该联系人的 AI 衍生记忆或 AI 对话历史）；聊天书架联系人菜单可删除单个联系人本地档案（可选排除后续自动同步，并可在首页同步范围弹窗随时解除排除）；AI 洞察面板可按联系人清除 AI 对话与衍生记忆；设置 → 抖音账号可删除单个账号本地档案；设置 → 数据与存储可扫描清理无引用媒体缓存、清空全部应用数据（如有文件删除失败会如实提示残留数量与原因并支持重试），并在存储迁移后提示保留或安全清理旧目录；设置 → AI 洞察与隐私可全局撤销授权并清除全部 AI 衍生记忆与 AI 对话历史（不误删原始聊天档案）。'
   },
   {
-    q: '使用 AI 洞察功能会把我的聊天记录上传到抖忆服务器吗？',
-    a: '抖忆本身没有任何收集聊天记录的云端服务器。AI 洞察默认关闭且绝不自动外传数据；只有当你自己填写模型 API 配置、并在具体联系人页面显式确认授权后，才会按你的提问向你指定的模型服务发送受限范围的检索片段。'
+    q: 'AI 会把哪些内容发给谁？',
+    a: '桌面端不内置第三方订阅代理，也不自动探测本机代理网关，仅支持用户在「设置 → AI 模型与账号」自行配置的官方 API（BYOK）、自定义兼容接口（OpenAI 兼容 / Anthropic Messages / Google Gemini 协议及自定义 Base URL）或本机回环模型服务（如 Ollama、LM Studio，未确认纯本机推理前同样需经用户授权，修改本机地址后会自动重置确认）。单次主动问答与按联系人独立开启的后台记忆整理分别授权（即使已确认纯本机推理，后台整理仍须按联系人单独开启）；远程向量化与远程后台整理默认关闭，且禁止模型不可用时自动切换至未授权服务商或跨服务商、跨接口地址继承图片等敏感权限。'
   },
   {
-    q: '抖忆是抖音官方推出的工具吗？',
-    a: '不是。抖忆（DouTrace）是由独立开发者打造的个人桌面工具，与抖音及字节跳动无任何隶属或官方合作关系。工具严格保持只读设计，绝不会代你发送消息，仅供个人合法备份和查阅自有聊天记录。'
+    q: 'DouTrace 是抖音官方推出的工具吗？采用什么软件许可？',
+    a: 'DouTrace 由个人独立开发，与抖音（字节跳动）及任何第三方 AI 模型服务商均无隶属或官方合作关系。DouTrace 本体采用专有软件许可（All Rights Reserved / EULA，现阶段不含激活码或收费验证），随应用分发的第三方开源组件与 SIL OFL 1.1 字体遵循其各自许可。请只处理有权使用的资料，尊重对话参与者的隐私和平台规则。'
   },
   {
-    q: '是否支持 macOS 或手机端？',
-    a: '当前版本专注 Windows 10 / 11（x64）桌面端体验，暂无手机端或 macOS 正式包计划。后续若有跨平台进展，会在 doutrace.top 本页同步说明。'
+    q: '本网站如何处理访问信息？',
+    a: '网站服务器会记录 IP 地址、访问时间和请求路径等信息，用于运维和排查故障。音效偏好保存在浏览器本地。点击联系按钮可打开邮件应用，发信后作者会收到你的邮箱地址和邮件内容。隐私或权利问题可通过页脚联系作者，请勿附上真实私聊、密码或验证码。'
   }
 ] as const;
 
@@ -115,16 +115,15 @@ export function App() {
       {/* 顶部导航栏 */}
       <header className="site-header">
         <div className="site-container site-header__inner">
-          <a href="#top" className="site-brand" aria-label="抖忆 DouTrace 首页">
+          <a href="#top" className="site-brand" aria-label="DouTrace 首页">
             <BurgerMark size={28} />
             <DouTraceWordmark height={22} />
-            <span className="site-brand__en">{SITE_CONFIG.brandEn}</span>
           </a>
 
           <nav className="site-nav" aria-label="主导航">
             <a href="#preview">界面预览</a>
             <a href="#features">核心能力</a>
-            <a href="#privacy">本机隐私</a>
+            <a href="#privacy">数据与隐私</a>
             <a href="#faq">常见问题</a>
           </nav>
 
@@ -161,17 +160,17 @@ export function App() {
                 <Tag tone="mustard">{SITE_CONFIG.version} · {SITE_CONFIG.releaseStatus}</Tag>
               </div>
               <h1 className="hero__title">
-                把重要的抖音对话，
+                把重要的对话，
                 <br />
                 <span className="hero__title-accent">稳稳收进自己的硬盘。</span>
               </h1>
               <p className="hero__lead">
-                抖忆（DouTrace）是一款本机优先的抖音私聊桌面归档工具。通过独立浏览器正常登录并采集聊天与媒体至本机 SQLite，支持离线检索、实数分析、带原文引用的 AI 洞察与多格式导出——只读，不上传，也不会发出任何消息。
+                DouTrace 是一款开发中的 Windows 聊天档案工具。翻到某一天，找回一句原话，看看你们一路聊过的故事。下面的演示使用虚构对话，无需登录。
               </p>
 
               <div className="hero__actions">
                 <StickerButton
-                  label="内测中 · 即将发布"
+                  label="开发中 · 查看说明"
                   variant="primary"
                   size="lg"
                   shadow="solid"
@@ -198,13 +197,13 @@ export function App() {
 
               <div className="hero__meta">
                 <span>
-                  <Icon name="database" size={14} /> 本机 SQLite 离线可读
+                  <Icon name="database" size={14} />已保存档案离线可读
                 </span>
                 <span>
-                  <Icon name="shield" size={14} /> 严格只读 · 零自动发送
+                  <Icon name="shield" size={14} />虚构对话演示
                 </span>
                 <span>
-                  <Icon name="lock" size={14} /> 独立浏览器隔离登录
+                  <Icon name="lock" size={14} />远程 AI 可能外发数据
                 </span>
               </div>
             </div>
@@ -218,8 +217,8 @@ export function App() {
               </div>
 
               <div className="hero__notes">
-                <StickyNote tone="mustard" tilt="left" value="100%" label="本机存储" sub="SQLite + 自定义目录" />
-                <StickyNote tone="pink" tilt="right" value="0 次" label="外发或上传" sub="只读归档，不发消息" />
+                <StickyNote tone="mustard" tilt="left" value="离线" label="档案阅读" sub="查看已保存内容" />
+                <StickyNote tone="pink" tilt="right" value="AI" label="回答有出处" sub="可跳回相关对话" />
                 <StickyNote tone="mint" tilt="slight" value="3 种" label="通用导出" sub="完整归档 / MD / Excel" />
               </div>
             </div>
@@ -236,10 +235,10 @@ export function App() {
               <div>
                 <Tag tone="sky">核心能力</Tag>
                 <h2 id="features-heading" className="section-title">
-                  从隔离采集到离线导出，每一步都透明可控
+                  从一句原话，翻回那段日子
                 </h2>
                 <p className="section-desc">
-                  不把“已保存”包装成“完整无缺”，而是清晰记录历史范围、解析状态与附件完整度，让数据真正回到你手里。
+                  以下功能仍在开发中，实际发布范围尚未确定。
                 </p>
               </div>
             </div>
@@ -266,12 +265,12 @@ export function App() {
           <div className="site-container">
             <div className="section-head">
               <div>
-                <Tag tone="mint">本机优先 · 诚实边界</Tag>
+                <Tag tone="mint">数据与隐私</Tag>
                 <h2 id="privacy-heading" className="section-title">
-                  聊天记录属于你自己，抖忆不做云端中转
+                  哪些内容留在电脑里，哪些会联网？
                 </h2>
                 <p className="section-desc">
-                  我们把“会做什么”和“绝不做什么”写进代码边界与验收测试，而不是只写在口号里。
+                  这里说明桌面开发版的数据处理方式。网页演示只用虚构内容，不会读取你的聊天记录。
                 </p>
               </div>
             </div>
@@ -279,8 +278,8 @@ export function App() {
             <div className="boundary-grid">
               <div className="boundary-card dt-hatch">
                 <div className="boundary-card__head">
-                  <h3>抖忆坚持做到的</h3>
-                  <Tag tone="mint">本地可控</Tag>
+                  <h3>保存在电脑上的内容</h3>
+                  <Tag tone="mint">本地档案</Tag>
                 </div>
                 <ul className="boundary-list">
                   <li>
@@ -288,7 +287,7 @@ export function App() {
                       <Icon name="check" size={13} />
                     </span>
                     <span>
-                      <strong>全量本机落盘：</strong>消息正文与媒体文件存在你选定的本地硬盘目录，断网也能完整浏览、搜索和导出。
+                      <strong>聊天与附件</strong>　已保存的文字和合法取得的媒体可离线查看；桌面端不解密加密视频、不拦截播放器流媒体，暂不可保存的附件会显示占位提示。
                     </span>
                   </li>
                   <li>
@@ -296,7 +295,7 @@ export function App() {
                       <Icon name="check" size={13} />
                     </span>
                     <span>
-                      <strong>账号与会话隔离：</strong>以稳定的账号 ID + 会话 ID 作为归档键，同名联系人绝不混淆；整理分组单独存于本机 <code>shelf.json</code>。
+                      <strong>账号与备注</strong>　档案按账号和会话区分。分组、置顶和备注保存在本机。
                     </span>
                   </li>
                   <li>
@@ -304,7 +303,7 @@ export function App() {
                       <Icon name="check" size={13} />
                     </span>
                     <span>
-                      <strong>完整度如实标注：</strong>历史范围、内容解析与图片/音视频状态分开展示，附件失败不会阻塞文字档案导出。
+                      <strong>历史与删除</strong>　已移除实时防撤回监听与撤回原文恢复功能，仅展示正常撤回占位（不会擅自删改已有旧库数据）。退出登录不会清空本地档案；可在聊天正文删除单条消息、在聊天书架删除单个联系人档案、在 AI 洞察面板及「设置 → AI 洞察与隐私」管理或清除 AI 记忆与对话历史、在「设置 → 抖音账号」删除单个账号档案，并在「设置 → 数据与存储」清理无引用缓存或清空全部应用数据。
                     </span>
                   </li>
                   <li>
@@ -312,7 +311,7 @@ export function App() {
                       <Icon name="check" size={13} />
                     </span>
                     <span>
-                      <strong>Electron 安全隔离：</strong>主进程与渲染层保持沙箱隔离与受限窄 IPC，不向网页暴露任意文件系统或数据库访问接口。
+                      <strong>备份与导出</strong>　支持完整归档、Markdown 与 Excel 导出，提供导出前隐私提醒与可选脱敏导出（实体图片、音视频文件不会自动打码）。请妥善保管副本，分享前取得必要授权。
                     </span>
                   </li>
                 </ul>
@@ -320,61 +319,61 @@ export function App() {
 
               <div className="boundary-card dt-hatch">
                 <div className="boundary-card__head">
-                  <h3>抖忆绝不会做的</h3>
-                  <Tag tone="pink">硬性红线</Tag>
+                  <h3>联网时的数据流向</h3>
+                  <Tag tone="pink">开发版</Tag>
                 </div>
                 <ul className="boundary-list">
                   <li>
                     <span className="boundary-dot boundary-dot--no">
-                      <Icon name="x" size={13} />
+                      <Icon name="arrowRight" size={13} />
                     </span>
                     <span>
-                      <strong>绝不自动发消息：</strong>聊天页没有发送输入栏，应用绝不代你回复、点赞、转发或触碰社交操作。
+                      <strong>账号同步</strong>　未确认同步范围前禁止启动聊天记录同步（仅允许正常登录与读取联系人列表供选择）；确认范围后按所选对话与附件选项后台同步，遇平台验证、限流或权限不足会自动停止。
                     </span>
                   </li>
                   <li>
                     <span className="boundary-dot boundary-dot--no">
-                      <Icon name="x" size={13} />
+                      <Icon name="arrowRight" size={13} />
                     </span>
                     <span>
-                      <strong>绝不窃取日常浏览器：</strong>不读取、不复制你日常使用的 Chrome / Edge 配置文件、密码或 Cookie。
+                      <strong>远程问答</strong>　问题、聊天摘录和所附图片仅在用户明确授权后，发往自行配置的官方 API、自定义兼容接口或本机模型服务。
                     </span>
                   </li>
                   <li>
                     <span className="boundary-dot boundary-dot--no">
-                      <Icon name="x" size={13} />
+                      <Icon name="arrowRight" size={13} />
                     </span>
                     <span>
-                      <strong>绝不静默上传数据：</strong>没有后台数据上报服务器；AI 洞察默认关闭，需你自带模型配置并明确确认才运行。
+                      <strong>后台整理</strong>　默认关闭；无论官方 API、自定义兼容接口或本机模型，均须先按联系人通过独立弹窗明确授权后才分批整理历史与增量消息，可随时暂停、撤销授权或删除衍生记忆（删除记忆时同步暂停自动整理）。
                     </span>
                   </li>
                   <li>
                     <span className="boundary-dot boundary-dot--no">
-                      <Icon name="x" size={13} />
+                      <Icon name="arrowRight" size={13} />
                     </span>
                     <span>
-                      <strong>绝不把登录态打进导出包：</strong>导出的 ZIP、Markdown 或 Excel 只包含聊天内容与清单，绝不夹带凭据。
+                      <strong>接收方</strong>　对话与向量模型均由用户显式指定，不自动切换至未授权服务商，切换服务商或自定义接口地址后不继承原接收方的图片等敏感权限；云端官方接口、自定义第三方兼容接口或未确认纯本机的本地服务均可能涉及外部或境外处理。
                     </span>
                   </li>
                 </ul>
               </div>
             </div>
 
-            <div className="workflow-strip" aria-label="工作原理三步骤">
+            <div className="workflow-strip" aria-label="三项隐私提醒">
               <div className="workflow-step">
                 <span className="workflow-step__num">01</span>
-                <strong>启动独立浏览器正常登录</strong>
-                <p>在独立窗口完成登录并打开既有私聊，全程无需向应用交出密码。</p>
+                <strong>查看归档范围</strong>
+                <p>留意涉及哪些联系人、群聊和时间段。</p>
               </div>
               <div className="workflow-step">
                 <span className="workflow-step__num">02</span>
-                <strong>分页归档至本机 SQLite</strong>
-                <p>边采集边落盘，支持随时暂停与断点续接，附件单独排队补全。</p>
+                <strong>检查本地副本</strong>
+                <p>换电脑或迁移目录时，检查旧设备上是否仍有档案。</p>
               </div>
               <div className="workflow-step">
                 <span className="workflow-step__num">03</span>
-                <strong>离线阅读、分析与导出</strong>
-                <p>随时翻阅、统计互动轨迹或批量导出为 ZIP、Markdown 与 Excel。</p>
+                <strong>留意第三方服务</strong>
+                <p>使用远程 AI 前，确认发送范围、接收方及必要授权。</p>
               </div>
             </div>
           </div>
@@ -387,7 +386,7 @@ export function App() {
               <div>
                 <Tag tone="mustard">常见问题</Tag>
                 <h2 id="faq-heading" className="section-title">
-                  关于内测进度、安全边界与使用方式
+                  关于开发进度、数据与使用方式
                 </h2>
               </div>
             </div>
@@ -430,15 +429,15 @@ export function App() {
               <div className="cta-card__left">
                 <Burger mood="celebrate" decorative wobble size={84} />
                 <div>
-                  <h2>欢迎关注抖忆的开发与发布动态</h2>
+                  <h2>欢迎关注 DouTrace 的开发与发布动态</h2>
                   <p>
-                    首个通过完整验收的 Windows 正式版将在 {SITE_CONFIG.domain} 第一时间开放下载。
+                    本站仅提供交互演示，暂未开放下载。欢迎反馈建议或提出隐私与权利问题。
                   </p>
                 </div>
               </div>
               <div className="cta-card__actions">
                 <StickerButton
-                  label="查看内测说明"
+                  label="查看开发说明"
                   variant="mustard"
                   size="lg"
                   burst="stars"
@@ -466,17 +465,16 @@ export function App() {
               <div className="footer-brand__row">
                 <BurgerMark size={24} />
                 <DouTraceWordmark height={20} />
-                <strong>{SITE_CONFIG.brandEn}</strong>
                 <Tag tone="paper">{SITE_CONFIG.version}</Tag>
               </div>
               <p className="footer-disclaimer">
-                抖忆（DouTrace）为独立开发者打造的个人桌面工具，与抖音及字节跳动无任何官方关联，仅供个人合法归档与查阅自有聊天记录。
+                DouTrace 为独立开发者打造的个人桌面工具，与抖音（字节跳动）及任何第三方 AI 模型服务商均无任何官方关联，仅供个人合法归档与查阅自有聊天记录。
               </p>
             </div>
 
             <div className="footer-links">
               <a href="#preview">界面预览</a>
-              <a href="#privacy">本机隐私</a>
+              <a href="#privacy">数据与隐私</a>
               <a href="#faq">常见问题</a>
               <a href={`mailto:${SITE_CONFIG.contactEmail}`}>
                 <Icon name="mail" size={15} />
@@ -487,7 +485,7 @@ export function App() {
 
           <div className="footer-bottom">
             <span>
-              © 2026 抖忆 DouTrace · 界面字体「抖忆圆体」（改自 Maple Mono CN）与 Sketchpop 均遵循 SIL OFL 1.1 许可。
+              © 2026 DouTrace · 专有软件许可（All Rights Reserved），随应用分发的第三方开源组件与界面字体「DouTrace Round」（改自 Maple Mono CN）及 Sketchpop（SIL OFL 1.1）遵循各自许可。
             </span>
 
             <div className="footer-filing">

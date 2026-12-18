@@ -1,7 +1,7 @@
 Copyright 2022 The Maple Mono Project Authors (https://github.com/subframe7536/maple-font)
 Modifications copyright 2026 the DouTrace project.
 
-DouTrace Round (抖忆圆体) is a Modified Version of Maple Mono CN v7.9: CJK and full-width glyphs
+DouTrace Round is a Modified Version of Maple Mono CN v7.9: CJK and full-width glyphs
 are placed in a narrower cell (1050 instead of 1200 units) and centred, and the font is renamed.
 Outlines are unchanged. Maple Mono declares no Reserved Font Name.
 

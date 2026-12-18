@@ -1,9 +1,9 @@
 /*
  * DouTrace 暖纸设计体系（复用自 DouTrace docs/DESIGN.md 与 desktop/src/renderer-react/theme/tokens.css）。
- * 字体"抖忆圆体"（SIL OFL 1.1）+ Sketchpop（SIL OFL 1.1）本地打包分发，不依赖任何在线字体 CDN。
+ * 字体 "DouTrace Round"（SIL OFL 1.1）+ Sketchpop（SIL OFL 1.1）本地打包分发，不依赖任何在线字体 CDN。
  */
 @font-face {
-  font-family: "抖忆圆体";
+  font-family: "DouTrace Round";
   src: url("/fonts/DouTraceRound-Regular-subset.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
@@ -12,7 +12,7 @@
 }
 
 @font-face {
-  font-family: "抖忆圆体";
+  font-family: "DouTrace Round";
   src: url("/fonts/DouTraceRound-Bold-subset.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
@@ -21,7 +21,7 @@
 }
 
 @font-face {
-  font-family: "抖忆圆体";
+  font-family: "DouTrace Round";
   src: url("/fonts/Sketchpop-BoldItalic.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
@@ -160,7 +160,7 @@
   --dt-plop-tl-chip-bg: color-mix(in srgb, var(--dt-plop-tl-ink) 8%, transparent);
 
   /* 字体与间距（4px 网格） */
-  --dt-font: "抖忆圆体", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  --dt-font: "DouTrace Round", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
   --dt-space-1: 4px;
   --dt-space-2: 8px;
   --dt-space-3: 12px;

@@ -31,7 +31,7 @@ export function BetaModal({ open, onClose }: { open: boolean; onClose: () => voi
             <Burger mood="glasses" decorative wobble size={68} />
             <div>
               <Tag tone="mustard">{SITE_CONFIG.version} · {SITE_CONFIG.releaseStatus}</Tag>
-              <h3 id="beta-modal-title">正式安装包正在打磨收尾中</h3>
+              <h3 id="beta-modal-title">当前仅开放网页演示</h3>
             </div>
           </div>
           <button type="button" className="beta-close" onClick={onClose} aria-label="关闭弹窗">
@@ -41,17 +41,17 @@ export function BetaModal({ open, onClose }: { open: boolean; onClose: () => voi
 
         <div className="beta-panel__body">
           <p>
-            为了保证离线归档、媒体完整性与安全边界全部通过真实环境验收，抖忆当前尚未挂出公开的一键安装包，也不会用未完成版本充当正式版。
+            这里可以体验 DouTrace 的界面和交互。演示使用虚构数据，不需要登录或提供聊天记录。
           </p>
           <ul className="beta-list">
             <li>
-              <strong>本机优先：</strong>聊天记录、媒体附件与检索索引全程落盘在你的本机硬盘，不做云端中转。
+              <strong>开发进度</strong>　已完成内置订阅代理移除、双层 AI 隐私授权、同步范围确认与遇限硬停、媒体与撤回合规整改、细粒度本地删除及专有软件许可切换；整体仍处于开发预览阶段，发布前的合规复核尚未全部结束。
             </li>
             <li>
-              <strong>发布通知：</strong>首个通过完整发布门禁的 Windows（x64）正式版将在 <code>{SITE_CONFIG.domain}</code> 第一时间开放下载。
+              <strong>发布安排</strong>　目前没有公开安装包，发布时间尚未确定。
             </li>
             <li>
-              <strong>联系交流：</strong>如果你有需求建议、内测申请或使用反馈，欢迎直接发邮件联系作者。
+              <strong>联系作者</strong>　欢迎反馈建议或隐私问题，请勿发送真实聊天记录、账号凭据或验证码。
             </li>
           </ul>
         </div>

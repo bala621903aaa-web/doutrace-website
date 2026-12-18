@@ -1,14 +1,13 @@
 /**
- * 抖忆（DouTrace）官网全局配置。
+ * DouTrace 官网全局配置。
  * 腾讯云 ICP 备案通过后，只需在此填入真实备案号并重新部署，页脚将自动展示合规备案链接。
  */
 export const SITE_CONFIG = {
-  brandZh: '抖忆',
   brandEn: 'DouTrace',
   domain: 'doutrace.top',
   siteUrl: 'https://doutrace.top',
   version: 'v0.3.0',
-  releaseStatus: '内测开发中 · 即将发布',
+  releaseStatus: '开发预览 · 暂未开放下载',
   platform: 'Windows 10 / 11 (x64)',
   contactEmail: 'buxizhou666@gmail.com',
 
