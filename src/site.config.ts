@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   siteUrl: 'https://doutrace.top',
   version: 'v0.3.0',
   releaseStatus: '开发预览 · 暂未开放下载',
-  platform: 'Windows 10 / 11 (x64)',
+  platform: 'Windows 10 / 11（64 位）',
   contactEmail: 'buxizhou666@gmail.com',
 
   /**

@@ -129,13 +129,13 @@ const CONTACTS: readonly DemoContact[] = [
         sender: 'peer',
         time: '14:22',
         dateDivider: '11月12日 周四',
-        text: '新固态装好了，读写稳得很，顺手把两年攒下来的聊天备份目录也迁过去了。'
+        text: '新固态装好了，读写稳得很，顺手把两年攒下来的聊天文件夹也搬过去了。'
       },
       {
         id: 'z2',
         sender: 'me',
         time: '14:25',
-        text: '本地 SQLite 目录直接迁移确实省心，换电脑也不怕丢记录。'
+        text: '整份聊天文件夹直接搬过来确实省心，换电脑也不用担心记录弄丢。'
       }
     ]
   }
@@ -184,7 +184,7 @@ const JOURNEY_NODES = [
   { date: '2025-11', title: '第一次在江边拍晚霞', count: '642 条', quote: '「原来秋天的江风这么舒服，下次带保温杯来。」' },
   { date: '2026-02', title: '春节互发拜年语音', count: '1,120 条', quote: '「新年快乐！今年也要顺顺利利、多出门玩。」' },
   { date: '2026-06', title: '梅雨季的周末咖啡馆', count: '1,480 条', quote: '「外面下大雨，店里放着爵士乐，一坐就是一下午。」' },
-  { date: '2026-11', title: '连续 286 天火花纪念', count: '1,690 条', quote: '「把聊天记录收进本机档案，翻起来像一本手账。」' }
+  { date: '2026-11', title: '连续 286 天火花纪念', count: '1,690 条', quote: '「把这一年聊过的话存下来，翻起来就像一本小手账。」' }
 ] as const;
 
 const AI_CITATIONS = [
@@ -313,10 +313,10 @@ export function AppShowcase() {
           <div>
             <Tag tone="mustard">交互界面预览</Tag>
             <h2 id="preview-heading" className="section-title">
-              像翻一本本机手账，安静地重读每一段对话
+              像翻一本旧手账，慢慢重读每一段对话
             </h2>
             <p className="section-desc">
-              用虚构对话试试搜索、互动热力图、AI 引用和导出预览。
+              这里准备了几段虚构对话，点一点就能体验搜索、回忆统计、AI 引用和导出效果。
             </p>
           </div>
           <div className="showcase-quick-tabs" role="tablist" aria-label="界面模块切换">
@@ -344,7 +344,7 @@ export function AppShowcase() {
             <div className="sc-titlebar__brand">
               <BurgerMark size={20} />
               <DouTraceWordmark height={18} />
-              <Tag tone="mint">本机只读</Tag>
+              <Tag tone="mint">只读查看</Tag>
             </div>
             <div className="sc-titlebar__controls" aria-hidden="true">
               <span className="sc-win-btn">—</span>
@@ -479,7 +479,7 @@ export function AppShowcase() {
 
                     <div className="sc-reader__foot">
                       <span>只读演示 · 虚构对话</span>
-                      <Tag tone="mustard">220ms 荧光笔检索</Tag>
+                      <Tag tone="mustard">关键词高亮查找</Tag>
                     </div>
                   </div>
                 </div>
@@ -509,7 +509,7 @@ export function AppShowcase() {
                         </button>
                       ))}
                     </div>
-                    <span className="sc-analysis__meta">示例数据 · 本地统计预览</span>
+                    <span className="sc-analysis__meta">虚构示例数据</span>
                   </div>
 
                   {analysisTab === 'overview' && (
@@ -517,7 +517,7 @@ export function AppShowcase() {
                       <div className="sc-card">
                         <div className="sc-card__title">
                           <strong>一周里的聊天时间</strong>
-                          <span>7×24 薄荷绿 5 阶热力图</span>
+                          <span>看看什么时候最常聊</span>
                         </div>
                         <div className="sc-heatmap">
                           {HEATMAP_GRID.map((row, rIdx) => (
@@ -589,7 +589,7 @@ export function AppShowcase() {
                     <div className="sc-interaction">
                       <div className="sc-kpi-row">
                         <div className="sc-kpi">
-                          <small>已归档消息</small>
+                          <small>已保存消息</small>
                           <strong>12,480</strong>
                         </div>
                         <div className="sc-kpi">
@@ -597,7 +597,7 @@ export function AppShowcase() {
                           <strong>286 天</strong>
                         </div>
                         <div className="sc-kpi">
-                          <small>6 小时窗口回复中位数</small>
+                          <small>通常多久回复</small>
                           <strong>3 分钟</strong>
                         </div>
                       </div>
@@ -625,8 +625,8 @@ export function AppShowcase() {
 
                         <div className="sc-card">
                           <div className="sc-card__title">
-                            <strong>高频词贴纸（点选看原话）</strong>
-                            <span>Jieba 本地分词</span>
+                            <strong>常聊到的词</strong>
+                            <span>点选看原话</span>
                           </div>
                           <div className="sc-words">
                             {WORD_STICKERS.map(item => (
@@ -646,7 +646,7 @@ export function AppShowcase() {
                             ))}
                           </div>
                           <div className="sc-quote-pop">
-                            <Tag tone="mustard">原文溯源</Tag>
+                            <Tag tone="mustard">当时原话</Tag>
                             <p>{activeWordObj.quote}</p>
                           </div>
                         </div>
@@ -682,7 +682,7 @@ export function AppShowcase() {
                                 <strong>{node.title}</strong>
                                 <small>{node.date}</small>
                               </span>
-                              <span className="sc-road-node__count">当月归档 {node.count}</span>
+                              <span className="sc-road-node__count">当月记录 {node.count}</span>
                             </span>
                           </button>
                         ))}
@@ -696,8 +696,8 @@ export function AppShowcase() {
                 <div className="sc-ai">
                   <div className="sc-ai__evidence">
                     <div className="sc-ai__pane-head">
-                      <strong>聊天档案原文（小满）</strong>
-                      <Tag tone="sky">按联系人隔离</Tag>
+                      <strong>聊天原话（小满）</strong>
+                      <Tag tone="sky">只看这一位朋友</Tag>
                     </div>
                     <div className="sc-ai__quotes">
                       {AI_CITATIONS.map(cit => (
@@ -717,27 +717,27 @@ export function AppShowcase() {
                       ))}
                     </div>
                     <p className="sc-ai__boundary">
-                      此处为预设示例。桌面端使用远程 AI 时，聊天内容可能发送给第三方。
+                      这里是提前写好的示例。实际使用时，只有经过你同意，相关聊天内容才会发给你选择的云端 AI 服务。
                     </p>
                   </div>
 
                   <div className="sc-ai__assistant">
                     <div className="sc-ai__pane-head">
                       <strong>AI 洞察 · 示例回答</strong>
-                      <Tag tone="mint">可溯源引用</Tag>
+                      <Tag tone="mint">每条有出处</Tag>
                     </div>
                     <div className="sc-timeline">
                       <div className="sc-tl-step is-done">
                         <span className="sc-tl-dot" />
-                        <span>回看示例档案中的全年对话</span>
+                        <span>回看示例对话中的全年记录</span>
                       </div>
                       <div className="sc-tl-step is-done">
                         <span className="sc-tl-dot" />
-                        <span>召回 18 条跨季对话片段并核对持久 messagePk</span>
+                        <span>找到 18 段相关历史聊天，并核对原话位置</span>
                       </div>
                       <div className="sc-tl-step is-current">
                         <span className="sc-tl-dot" />
-                        <span>已生成带原文引用的回答（点击编号定位左侧原文）</span>
+                        <span>生成带出处的回答，点编号就能看左侧原文</span>
                       </div>
                     </div>
 
@@ -839,7 +839,7 @@ export function AppShowcase() {
                               <strong>{c.name}</strong>
                               <small className="sc-export-row__sub">
                                 <span>最近消息 {c.lastDate}</span>
-                                <span>支持附带媒体附件</span>
+                                <span>{exportFormat === 'archive-zip' ? '可一并保存图片、语音和视频' : '仅导出文字（不含媒体文件）'}</span>
                               </small>
                             </span>
                             <span className="sc-export-row__count">{c.totalCount.toLocaleString()} 条</span>
@@ -855,7 +855,7 @@ export function AppShowcase() {
                         已勾选 {selectedExportIds.length} 位联系人 · {exportTotalMessages.toLocaleString()} 条
                       </strong>
                       <Tag tone={exportProgress === 100 && !exporting ? 'mint' : 'sky'}>
-                        {exporting ? '打包写入中' : exportProgress === 100 ? '导出完成' : '等待开始'}
+                        {exporting ? '正在打包' : exportProgress === 100 ? '导出完成' : '等待开始'}
                       </Tag>
                     </div>
                     <div className="dt-progress__rail">
@@ -871,8 +871,8 @@ export function AppShowcase() {
                     </div>
                     <div className="sc-export__task-foot">
                       <span>
-                        输出：{exportFormat === 'archive-zip' ? '完整归档' : exportFormat === 'markdown' ? 'Markdown' : 'Excel'}（
-                        {exportDelivery === 'zip' ? 'ZIP 压缩包' : '本地文件夹'}），支持常规导出与可选脱敏导出，并如实附带历史范围与附件完整度清单。
+                        当前选择：{exportFormat === 'archive-zip' ? '完整归档' : exportFormat === 'markdown' ? 'Markdown 文档' : 'Excel 表格'}（
+                        {exportDelivery === 'zip' ? 'ZIP 压缩包' : '文件夹'}）。支持隐藏敏感文字信息，但图片、语音和视频不会自动打码。
                       </span>
                       <StickerButton
                         label={exporting ? '正在打包…' : '试跑导出进度'}
@@ -890,7 +890,7 @@ export function AppShowcase() {
         </div>
 
         <p className="sc-footnote">
-          本页使用虚构数据，AI 回答为预设示例。桌面开发版的同步和远程分析可能联网，详见下方数据与隐私说明。
+          以上均为虚构对话，AI 回答也是提前准备的示例，不会读取你的任何数据。
         </p>
       </div>
     </section>

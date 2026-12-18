@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AppShowcase } from './components/AppShowcase';
 import { BetaModal } from './components/BetaModal';
+import { PolicyModal } from './components/PolicyModal';
+import type { PolicyModalKind } from './components/PolicyModal';
 import { SITE_CONFIG } from './site.config';
 import { Burger, Duo } from './ui/Mascot';
 import { playPress, setPressSound, usePressSound } from './ui/press-sound';
@@ -25,44 +27,44 @@ interface FeatureItem {
 
 const FEATURES: readonly FeatureItem[] = [
   {
-    title: '聊天归档开发预览',
-    desc: '独立窗口登录后，需先确认同步范围（最近 7 天、自定义联系人或全部可用对话）及是否保存媒体附件，方可后台增量同步；遇平台验证、限流或拒访会自动停止。本站仅提供虚构数据演示。',
-    tag: '联网同步',
+    title: '安心保存聊天记录',
+    desc: '在独立窗口登录抖音后，你可以自己决定保存最近 7 天、指定好友还是全部可用对话，并选择是否一并保存图片、语音和视频。遇到平台验证或访问限制时会自动停下。',
+    tag: '按需同步',
     tone: 'sky',
     icon: 'lock'
   },
   {
-    title: '只读聊天档案与检索',
-    desc: '按账号和会话整理档案。用关键词找回一句话，按日期翻到那一天，或从引用跳回上下文。',
-    tag: '只读阅读',
+    title: '找回那一天的一句话',
+    desc: '所有记录都按账号和好友分开整理，不会弄混。输入关键词就能搜到原话，也可以选一个日期翻回那天，顺着引用重温前后聊了什么。',
+    tag: '随时翻看',
     tone: 'mustard',
     icon: 'chat'
   },
   {
-    title: '本地互动统计',
-    desc: '从已保存的消息里，看看你们常在哪个时段聊天，哪几个月聊得最多，还有哪些词反复出现。',
-    tag: '三标签手账',
+    title: '看见相处的节奏',
+    desc: '全部在你的电脑上计算。看看你们最常在哪个时段聊天，哪几个月话最多，还有哪些反复出现的词语和共同记忆。',
+    tag: '本机统计',
     tone: 'mint',
     icon: 'analysis'
   },
   {
-    title: '带原文引用的 AI 洞察',
-    desc: '支持自配正规官方 API、自定义兼容接口（OpenAI 兼容 / Anthropic / Gemini 协议与自定义 Base URL）或本机模型，从回答跳回原文上下文。单次问答与按联系人开启的后台整理分别授权，远程向量化与后台整理默认关闭，详见下方隐私说明。',
-    tag: '可能联网',
+    title: '有依据的 AI 回顾',
+    desc: '完全可选。你可以连接自己的 AI 服务或本地模型，让它帮你梳理某段关系的变化和共同回忆；每条回答都会标出原话出处，点一下就能回到原文。使用云端 AI 需要你先同意。',
+    tag: '可选功能',
     tone: 'pink',
     icon: 'sparkle'
   },
   {
-    title: '按月浏览媒体',
-    desc: '按月份和类型翻看已保存的图片、视频和语音。桌面端不解密受保护或加密视频，也不拦截播放器流媒体；暂不可保存的附件会诚实显示离线占位提示。',
-    tag: '媒体管理',
+    title: '按月翻看图片、语音和视频',
+    desc: '把聊过的照片、语音和视频按月份收拢在一起，像翻相册一样重温。部分受保护的视频或暂不可获取的文件无法保存，会明确标注出来。',
+    tag: '媒体相册',
     tone: 'sky',
     icon: 'media'
   },
   {
-    title: '导出个人档案',
-    desc: '支持文件夹或 ZIP 输出完整归档、Markdown 或 Excel，并提供可选脱敏导出（实体媒体不会自动打码）。分享前请先检查内容并取得必要授权。',
-    tag: '通用格式',
+    title: '带得走的个人备份',
+    desc: '可以导出为离线可打开的网页归档（文件夹或压缩包）、方便阅读的 Markdown 文档或 Excel 表格。导出时可隐藏文字里的姓名、手机号等敏感信息，图片和音视频需自行确认。',
+    tag: '方便备份',
     tone: 'mustard',
     icon: 'export'
   }
@@ -70,34 +72,52 @@ const FEATURES: readonly FeatureItem[] = [
 
 const FAQS = [
   {
-    q: '现在可以下载正式安装包吗？',
-    a: 'DouTrace 仍在开发中，本站不提供安装包或内测申请。页面展示的是设计和功能预览，发布范围与时间尚未确定。'
+    q: 'DouTrace 是什么？能帮我做什么？',
+    a: 'DouTrace 是一款面向 Windows 的个人工具，帮你把抖音里的聊天记录保存下来，方便以后搜索、按日期回顾、查看互动统计，也可以导出成离线文件留作备份。'
   },
   {
-    q: '网页演示会连接我的抖音账号吗？',
-    a: '演示使用虚构的联系人和对话，无需登录。桌面开发版另有独立浏览器登录与同步能力，开启同步前须由用户显式确认范围（最近 7 天 / 自定义联系人 / 全部可用对话）及媒体附件选项；支持随时停止、为单个联系人排除或恢复后续自动同步，遇到平台验证、限流或权限不足时会自动硬停。'
+    q: '我的聊天记录保存在哪里？',
+    a: '聊天记录、图片、语音和视频主要保存在你自己的电脑上。保存好之后，即使断网也能正常翻看、搜索、统计和导出。'
   },
   {
-    q: '退出账号后，本地记录还在吗？怎么删除本地数据？',
-    a: '退出登录（设置 → 抖音账号）仅清理浏览器登录会话，不会自动清空已保存的本地档案。各项细粒度删除入口分别位于对应界面：聊天正文内可删除单条消息（记录防回流墓碑，并可单独勾选是否关联清理该联系人的 AI 衍生记忆或 AI 对话历史）；聊天书架联系人菜单可删除单个联系人本地档案（可选排除后续自动同步，并可在首页同步范围弹窗随时解除排除）；AI 洞察面板可按联系人清除 AI 对话与衍生记忆；设置 → 抖音账号可删除单个账号本地档案；设置 → 数据与存储可扫描清理无引用媒体缓存、清空全部应用数据（如有文件删除失败会如实提示残留数量与原因并支持重试），并在存储迁移后提示保留或安全清理旧目录；设置 → AI 洞察与隐私可全局撤销授权并清除全部 AI 衍生记忆与 AI 对话历史（不误删原始聊天档案）。'
+    q: '我的聊天记录会被上传吗？',
+    a: '日常保存、阅读、搜索、统计和导出都在你电脑上完成，不会把记录上传给 DouTrace 作者。只有登录抖音、同步新消息和获取部分媒体时需要联网；如果你主动开启了云端 AI，经过你的确认后，相关问题、聊天片段或附带图片会发送给你选定的 AI 服务商（可能涉及境外处理）。你也可以使用本地模型，或完全不用 AI。'
   },
   {
-    q: 'AI 会把哪些内容发给谁？',
-    a: '桌面端不内置第三方订阅代理，也不自动探测本机代理网关，仅支持用户在「设置 → AI 模型与账号」自行配置的官方 API（BYOK）、自定义兼容接口（OpenAI 兼容 / Anthropic Messages / Google Gemini 协议及自定义 Base URL）或本机回环模型服务（如 Ollama、LM Studio，未确认纯本机推理前同样需经用户授权，修改本机地址后会自动重置确认）。单次主动问答与按联系人独立开启的后台记忆整理分别授权（即使已确认纯本机推理，后台整理仍须按联系人单独开启）；远程向量化与远程后台整理默认关闭，且禁止模型不可用时自动切换至未授权服务商或跨服务商、跨接口地址继承图片等敏感权限。'
+    q: '需要把抖音账号密码交给 DouTrace 吗？',
+    a: '不需要。登录时会打开一个独立的浏览器窗口，你直接在抖音页面里正常登录，DouTrace 不会要求你输入抖音密码。之后退出登录也只会清除登录状态，不会删掉已经保存的聊天记录。'
   },
   {
-    q: 'DouTrace 是抖音官方推出的工具吗？采用什么软件许可？',
-    a: 'DouTrace 由个人独立开发，与抖音（字节跳动）及任何第三方 AI 模型服务商均无隶属或官方合作关系。DouTrace 本体采用专有软件许可（All Rights Reserved / EULA，现阶段不含激活码或收费验证），随应用分发的第三方开源组件与 SIL OFL 1.1 字体遵循其各自许可。请只处理有权使用的资料，尊重对话参与者的隐私和平台规则。'
+    q: '能保存所有历史聊天记录和媒体吗？',
+    a: '这取决于抖音网页版实际提供的历史范围。部分较早的消息、已撤回的内容，以及受保护的视频或流媒体可能无法完整保存；暂无法获取的附件会在页面里标明。苹果手机拍摄的部分 HEIC 格式图片会保存到本地，但可能需要用系统看图应用打开。'
   },
   {
-    q: '本网站如何处理访问信息？',
-    a: '网站服务器会记录 IP 地址、访问时间和请求路径等信息，用于运维和排查故障。音效偏好保存在浏览器本地。点击联系按钮可打开邮件应用，发信后作者会收到你的邮箱地址和邮件内容。隐私或权利问题可通过页脚联系作者，请勿附上真实私聊、密码或验证码。'
+    q: '不使用 AI 可以正常使用吗？',
+    a: '完全可以。AI 只是可选的辅助功能，用来帮你回顾某段聊天的脉络和回忆。聊天记录的保存、阅读、搜索、统计、浏览媒体和导出都可以独立使用，而且目前开发阶段不收费；如果接入外部 AI 服务，相关调用费用由你所选的服务商收取。'
+  },
+  {
+    q: '可以导出聊天记录吗？导出时安全吗？',
+    a: '可以。支持导出为可离线打开的网页归档（文件夹或 ZIP 压缩包）、Markdown 文档或 Excel 表格，其中只有网页归档可以附带图片、语音和视频。导出时可以选择隐藏文字里的姓名、手机号、证件号等敏感信息，但图片、语音和视频里的内容不会自动打码，分享前请自行检查并征得对方同意。'
+  },
+  {
+    q: '删除本地记录会影响抖音里的聊天吗？',
+    a: '不会。你在 DouTrace 里删除的是保存在自己电脑上的副本，抖音里的原始聊天记录不会因此被删除。你可以按需要删除单条消息、某个联系人的记录、某个账号的本地档案，或者清空全部数据；清理 AI 笔记和对话记录也不会误删原始聊天。'
+  },
+  {
+    q: 'DouTrace 是抖音官方产品吗？',
+    a: '不是。DouTrace 由个人独立开发，与抖音（字节跳动）及任何 AI 服务商都没有官方合作或隶属关系。请只整理你有权保存和查看的聊天记录，尊重对话另一方的隐私与平台规则。'
+  },
+  {
+    q: '现在可以下载使用吗？支持手机或 Mac 吗？',
+    a: '目前还处于开发预览阶段，暂未开放下载，发布时间也还没有确定。现阶段仅面向 Windows 10 / 11（64 位）电脑设计，暂不支持 macOS 或手机端。本网站目前只提供虚构对话的交互演示，欢迎通过邮件提出建议。'
   }
 ] as const;
 
 export function App() {
   const pressSoundOn = usePressSound();
   const [betaOpen, setBetaOpen] = useState(false);
+  const [policyModal, setPolicyModal] = useState<PolicyModalKind>(null);
+  const [privacyDetailOpen, setPrivacyDetailOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number>(0);
 
   const toggleSound = () => {
@@ -122,7 +142,7 @@ export function App() {
 
           <nav className="site-nav" aria-label="主导航">
             <a href="#preview">界面预览</a>
-            <a href="#features">核心能力</a>
+            <a href="#features">主要功能</a>
             <a href="#privacy">数据与隐私</a>
             <a href="#faq">常见问题</a>
           </nav>
@@ -134,7 +154,7 @@ export function App() {
               aria-pressed={pressSoundOn}
               aria-label="按压音效"
               onClick={toggleSound}
-              title="开启或关闭 Plop 按钮按压音效（WebAudio 本地合成）"
+              title="开启或关闭按钮点击音效"
             >
               <Icon name={pressSoundOn ? 'volume' : 'volumeOff'} size={15} />
               <span>按压音效</span>
@@ -162,15 +182,15 @@ export function App() {
               <h1 className="hero__title">
                 把重要的对话，
                 <br />
-                <span className="hero__title-accent">稳稳收进自己的硬盘。</span>
+                <span className="hero__title-accent">安静留在自己电脑里。</span>
               </h1>
               <p className="hero__lead">
-                DouTrace 是一款开发中的 Windows 聊天档案工具。翻到某一天，找回一句原话，看看你们一路聊过的故事。下面的演示使用虚构对话，无需登录。
+                DouTrace 是一款个人独立开发的 Windows 工具，用来保存、搜索和回顾你的抖音聊天记录。翻到某一天，找回曾经说过的一句话，重温彼此一路聊过的日常。下面的演示使用虚构对话，无需登录。
               </p>
 
               <div className="hero__actions">
                 <StickerButton
-                  label="开发中 · 查看说明"
+                  label="查看开发进度"
                   variant="primary"
                   size="lg"
                   shadow="solid"
@@ -180,7 +200,7 @@ export function App() {
                   onClick={() => setBetaOpen(true)}
                 />
                 <StickerButton
-                  label="试玩界面预览"
+                  label="体验界面演示"
                   variant="mustard"
                   size="lg"
                   href="#preview"
@@ -197,13 +217,13 @@ export function App() {
 
               <div className="hero__meta">
                 <span>
-                  <Icon name="database" size={14} />已保存档案离线可读
+                  <Icon name="database" size={14} />记录保存在电脑里
                 </span>
                 <span>
-                  <Icon name="shield" size={14} />虚构对话演示
+                  <Icon name="shield" size={14} />示例对话，无需登录
                 </span>
                 <span>
-                  <Icon name="lock" size={14} />远程 AI 可能外发数据
+                  <Icon name="lock" size={14} />AI 可选，开启前需你确认
                 </span>
               </div>
             </div>
@@ -212,14 +232,16 @@ export function App() {
               <div className="hero__duo-card dt-hatch">
                 <Duo decorative wobble size={228} />
                 <p className="hero__duo-caption">
-                  汉堡与嘟嘟陪你守着本机档案——聊天正文区则始终保持平实安静、不打扰阅读。
+                  汉堡和嘟嘟会在边角陪着你；
+                  <br />
+                  翻看聊天正文时，页面依然干净、不打扰阅读。
                 </p>
               </div>
 
               <div className="hero__notes">
-                <StickyNote tone="mustard" tilt="left" value="离线" label="档案阅读" sub="查看已保存内容" />
-                <StickyNote tone="pink" tilt="right" value="AI" label="回答有出处" sub="可跳回相关对话" />
-                <StickyNote tone="mint" tilt="slight" value="3 种" label="通用导出" sub="完整归档 / MD / Excel" />
+                <StickyNote tone="mustard" tilt="left" value="本机" label="随时翻看" sub="离线也能打开" />
+                <StickyNote tone="pink" tilt="right" value="有出处" label="AI 可选" sub="回答附带原话" />
+                <StickyNote tone="mint" tilt="slight" value="3 种" label="方便导出" sub="归档 / 文档 / 表格" />
               </div>
             </div>
           </div>
@@ -228,17 +250,17 @@ export function App() {
         {/* 2. 交互式桌面端界面预览 */}
         <AppShowcase />
 
-        {/* 3. 核心能力卡片 */}
+        {/* 3. 主要功能卡片 */}
         <section id="features" className="site-section site-section--band" aria-labelledby="features-heading">
           <div className="site-container">
             <div className="section-head">
               <div>
-                <Tag tone="sky">核心能力</Tag>
+                <Tag tone="sky">主要功能</Tag>
                 <h2 id="features-heading" className="section-title">
                   从一句原话，翻回那段日子
                 </h2>
                 <p className="section-desc">
-                  以下功能仍在开发中，实际发布范围尚未确定。
+                  以下展示了桌面端正在打磨的主要体验，实际发布内容以正式版本为准。
                 </p>
               </div>
             </div>
@@ -260,17 +282,17 @@ export function App() {
           </div>
         </section>
 
-        {/* 4. 本机优先与隐私边界 */}
+        {/* 4. 数据与隐私 */}
         <section id="privacy" className="site-section" aria-labelledby="privacy-heading">
           <div className="site-container">
             <div className="section-head">
               <div>
                 <Tag tone="mint">数据与隐私</Tag>
                 <h2 id="privacy-heading" className="section-title">
-                  哪些内容留在电脑里，哪些会联网？
+                  你的聊天记录，怎么存、何时联网？
                 </h2>
                 <p className="section-desc">
-                  这里说明桌面开发版的数据处理方式。网页演示只用虚构内容，不会读取你的聊天记录。
+                  下面说明的是桌面版的工作方式。当前网页只用虚构对话做演示，不会读取你的任何信息。
                 </p>
               </div>
             </div>
@@ -278,8 +300,8 @@ export function App() {
             <div className="boundary-grid">
               <div className="boundary-card dt-hatch">
                 <div className="boundary-card__head">
-                  <h3>保存在电脑上的内容</h3>
-                  <Tag tone="mint">本地档案</Tag>
+                  <h3>存在你身边的记录</h3>
+                  <Tag tone="mint">本机为主</Tag>
                 </div>
                 <ul className="boundary-list">
                   <li>
@@ -287,7 +309,7 @@ export function App() {
                       <Icon name="check" size={13} />
                     </span>
                     <span>
-                      <strong>聊天与附件</strong>　已保存的文字和合法取得的媒体可离线查看；桌面端不解密加密视频、不拦截播放器流媒体，暂不可保存的附件会显示占位提示。
+                      <strong>聊天记录保存在哪里？</strong>　保存在你自己的电脑里，按账号和好友分开整理；分组、置顶和备注也只留在本地。保存好之后，文字和已获取的图片、语音、视频断网也能看。
                     </span>
                   </li>
                   <li>
@@ -295,7 +317,7 @@ export function App() {
                       <Icon name="check" size={13} />
                     </span>
                     <span>
-                      <strong>账号与备注</strong>　档案按账号和会话区分。分组、置顶和备注保存在本机。
+                      <strong>可以自己决定同步哪些吗？</strong>　可以。登录后由你选择最近 7 天、指定好友还是全部可用对话，并决定是否保存媒体附件；部分同步可能在后台继续，你可以随时暂停、停止，或跳过某位好友。
                     </span>
                   </li>
                   <li>
@@ -303,15 +325,7 @@ export function App() {
                       <Icon name="check" size={13} />
                     </span>
                     <span>
-                      <strong>历史与删除</strong>　已移除实时防撤回监听与撤回原文恢复功能，仅展示正常撤回占位（不会擅自删改已有旧库数据）。退出登录不会清空本地档案；可在聊天正文删除单条消息、在聊天书架删除单个联系人档案、在 AI 洞察面板及「设置 → AI 洞察与隐私」管理或清除 AI 记忆与对话历史、在「设置 → 抖音账号」删除单个账号档案，并在「设置 → 数据与存储」清理无引用缓存或清空全部应用数据。
-                    </span>
-                  </li>
-                  <li>
-                    <span className="boundary-dot boundary-dot--ok">
-                      <Icon name="check" size={13} />
-                    </span>
-                    <span>
-                      <strong>备份与导出</strong>　支持完整归档、Markdown 与 Excel 导出，提供导出前隐私提醒与可选脱敏导出（实体图片、音视频文件不会自动打码）。请妥善保管副本，分享前取得必要授权。
+                      <strong>怎么管理和删除数据？</strong>　你可以删除单条消息、某位好友的记录、某个账号的本地档案，或者清理缓存与清空全部数据。删掉的只是电脑上的副本，不会影响抖音里的聊天。
                     </span>
                   </li>
                 </ul>
@@ -319,8 +333,8 @@ export function App() {
 
               <div className="boundary-card dt-hatch">
                 <div className="boundary-card__head">
-                  <h3>联网时的数据流向</h3>
-                  <Tag tone="pink">开发版</Tag>
+                  <h3>需要联网或开启 AI 时</h3>
+                  <Tag tone="pink">由你决定</Tag>
                 </div>
                 <ul className="boundary-list">
                   <li>
@@ -328,7 +342,7 @@ export function App() {
                       <Icon name="arrowRight" size={13} />
                     </span>
                     <span>
-                      <strong>账号同步</strong>　未确认同步范围前禁止启动聊天记录同步（仅允许正常登录与读取联系人列表供选择）；确认范围后按所选对话与附件选项后台同步，遇平台验证、限流或权限不足会自动停止。
+                      <strong>哪些操作需要联网？</strong>　登录抖音、同步新消息和获取部分媒体需要联网。平时翻看、搜索、统计和导出已保存的记录都不需要联网，也不用开启 AI。
                     </span>
                   </li>
                   <li>
@@ -336,7 +350,7 @@ export function App() {
                       <Icon name="arrowRight" size={13} />
                     </span>
                     <span>
-                      <strong>远程问答</strong>　问题、聊天摘录和所附图片仅在用户明确授权后，发往自行配置的官方 API、自定义兼容接口或本机模型服务。
+                      <strong>使用 AI 时，内容会发给谁？</strong>　只有经你确认，相关问题、聊天片段和附带图片才会发送给你选定的 AI 服务商（云端或第三方转发服务可能涉及境外处理）。你也可以改用纯本地模型，或完全不用 AI。
                     </span>
                   </li>
                   <li>
@@ -344,37 +358,87 @@ export function App() {
                       <Icon name="arrowRight" size={13} />
                     </span>
                     <span>
-                      <strong>后台整理</strong>　默认关闭；无论官方 API、自定义兼容接口或本机模型，均须先按联系人通过独立弹窗明确授权后才分批整理历史与增量消息，可随时暂停、撤销授权或删除衍生记忆（删除记忆时同步暂停自动整理）。
-                    </span>
-                  </li>
-                  <li>
-                    <span className="boundary-dot boundary-dot--no">
-                      <Icon name="arrowRight" size={13} />
-                    </span>
-                    <span>
-                      <strong>接收方</strong>　对话与向量模型均由用户显式指定，不自动切换至未授权服务商，切换服务商或自定义接口地址后不继承原接收方的图片等敏感权限；云端官方接口、自定义第三方兼容接口或未确认纯本机的本地服务均可能涉及外部或境外处理。
+                      <strong>主动问答与后台整理分开授权</strong>　主动问答只在你提问时读取相关片段；后台自动整理默认关闭，按好友单独开启后才会分批处理该好友的完整历史和后续新消息。两者都可以随时暂停、撤销或删除相关笔记。
                     </span>
                   </li>
                 </ul>
               </div>
             </div>
 
-            <div className="workflow-strip" aria-label="三项隐私提醒">
+            <div className="workflow-strip" aria-label="三件平时留意的小事">
               <div className="workflow-step">
                 <span className="workflow-step__num">01</span>
-                <strong>查看归档范围</strong>
-                <p>留意涉及哪些联系人、群聊和时间段。</p>
+                <strong>同步前看一眼范围</strong>
+                <p>按需要挑选好友或时间段，不想存的随时跳过。</p>
               </div>
               <div className="workflow-step">
                 <span className="workflow-step__num">02</span>
-                <strong>检查本地副本</strong>
-                <p>换电脑或迁移目录时，检查旧设备上是否仍有档案。</p>
+                <strong>分享或外发多留心</strong>
+                <p>导出文件或启用云端 AI 前，先检查是否包含他人隐私。</p>
               </div>
               <div className="workflow-step">
                 <span className="workflow-step__num">03</span>
-                <strong>留意第三方服务</strong>
-                <p>使用远程 AI 前，确认发送范围、接收方及必要授权。</p>
+                <strong>换电脑留意旧副本</strong>
+                <p>迁移资料或更换设备时，记得检查旧电脑上是否还有备份。</p>
               </div>
+            </div>
+
+            <div className={`privacy-detail ${privacyDetailOpen ? 'is-open' : ''}`}>
+              <button
+                type="button"
+                className="privacy-detail__trigger"
+                aria-expanded={privacyDetailOpen}
+                onClick={() => {
+                  playPress('down');
+                  setPrivacyDetailOpen(prev => !prev);
+                }}
+              >
+                <span>{privacyDetailOpen ? '收起详细数据处理与权限说明' : '展开详细说明：存储、AI 授权、导出与网站日志'}</span>
+                <span className="faq-trigger__icon" aria-hidden="true">
+                  <Icon name="chevronDown" size={16} />
+                </span>
+              </button>
+
+              {privacyDetailOpen ? (
+                <div className="privacy-detail__body">
+                  <div className="privacy-detail__grid">
+                    <div>
+                      <h4>存储与账号安全</h4>
+                      <p>
+                        聊天记录、媒体和 AI 笔记目前以常规文件保存在你的电脑上，暂未单独设置应用密码加密，建议配合系统锁屏或磁盘加密保护；你填写的 AI 服务密钥会经系统安全机制加密保存。登录抖音通过独立浏览器窗口完成，不要求输入密码；退出登录也不会删除已保存的记录。
+                      </p>
+                    </div>
+                    <div>
+                      <h4>历史范围与撤回消息</h4>
+                      <p>
+                        能保存多久以前的记录取决于抖音网页版实际提供的内容。DouTrace 不会恢复已撤回消息的原文，遇到撤回会按正常占位显示；受保护的视频或在线流媒体可能无法保存，部分 HEIC 图片需用系统看图应用查看。
+                      </p>
+                    </div>
+                    <div>
+                      <h4>AI 与后台同步边界</h4>
+                      <p>
+                        即使使用本机运行的模型工具（如 Ollama、LM Studio），若未确认它仅在本机处理，发送前仍会提醒确认。系统不会擅自切换到你未授权的其他服务商，更换服务商或地址后也不会沿用之前的图片等敏感权限。同步遇到平台验证、频率限制或访问受限时会自动停止。
+                      </p>
+                    </div>
+                    <div>
+                      <h4>导出、删除与本网站隐私</h4>
+                      <p>
+                        只有网页归档导出可包含媒体文件，Markdown 与 Excel 仅含文字；开启脱敏只能替换文字中的敏感信息，不能自动遮挡图片、语音和视频。删除单条消息时会记下跳过标记，避免下次同步再拉回。本网站服务器会记录常规访问日志（IP、时间、路径）用于运维排查，音效偏好仅保存在浏览器本地；发邮件联系时作者会收到你的邮箱和邮件内容，请勿附上真实私聊、密码或验证码。
+                      </p>
+                    </div>
+                  </div>
+                  <div className="privacy-detail__foot">
+                    <button
+                      type="button"
+                      className="text-link-btn"
+                      onClick={() => setPolicyModal('privacy')}
+                    >
+                      阅读完整隐私说明
+                      <Icon name="arrowRight" size={14} />
+                    </button>
+                  </div>
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
@@ -386,7 +450,7 @@ export function App() {
               <div>
                 <Tag tone="mustard">常见问题</Tag>
                 <h2 id="faq-heading" className="section-title">
-                  关于开发进度、数据与使用方式
+                  你可能想先了解的事
                 </h2>
               </div>
             </div>
@@ -429,15 +493,15 @@ export function App() {
               <div className="cta-card__left">
                 <Burger mood="celebrate" decorative wobble size={84} />
                 <div>
-                  <h2>欢迎关注 DouTrace 的开发与发布动态</h2>
+                  <h2>想第一时间了解进展，或者聊聊你的想法？</h2>
                   <p>
-                    本站仅提供交互演示，暂未开放下载。欢迎反馈建议或提出隐私与权利问题。
+                    目前暂未开放下载，本页仅提供交互演示。欢迎写信提出建议，或联系处理隐私与权利相关问题。
                   </p>
                 </div>
               </div>
               <div className="cta-card__actions">
                 <StickerButton
-                  label="查看开发说明"
+                  label="查看开发进度"
                   variant="mustard"
                   size="lg"
                   burst="stars"
@@ -468,7 +532,7 @@ export function App() {
                 <Tag tone="paper">{SITE_CONFIG.version}</Tag>
               </div>
               <p className="footer-disclaimer">
-                DouTrace 为独立开发者打造的个人桌面工具，与抖音（字节跳动）及任何第三方 AI 模型服务商均无任何官方关联，仅供个人合法归档与查阅自有聊天记录。
+                DouTrace 由个人独立开发，与抖音（字节跳动）及任何 AI 服务商均无官方关联，仅供个人整理和回顾自己的聊天记录。
               </p>
             </div>
 
@@ -476,6 +540,20 @@ export function App() {
               <a href="#preview">界面预览</a>
               <a href="#privacy">数据与隐私</a>
               <a href="#faq">常见问题</a>
+              <button
+                type="button"
+                className="footer-link-btn"
+                onClick={() => setPolicyModal('privacy')}
+              >
+                隐私说明
+              </button>
+              <button
+                type="button"
+                className="footer-link-btn"
+                onClick={() => setPolicyModal('license')}
+              >
+                软件许可
+              </button>
               <a href={`mailto:${SITE_CONFIG.contactEmail}`}>
                 <Icon name="mail" size={15} />
                 <span>{SITE_CONFIG.contactEmail}</span>
@@ -485,7 +563,7 @@ export function App() {
 
           <div className="footer-bottom">
             <span>
-              © 2026 DouTrace · 专有软件许可（All Rights Reserved），随应用分发的第三方开源组件与界面字体「DouTrace Round」（改自 Maple Mono CN）及 Sketchpop（SIL OFL 1.1）遵循各自许可。
+              © 2026 DouTrace · 保留所有权利 · 第三方组件与字体许可详见「软件许可」
             </span>
 
             <div className="footer-filing">
@@ -511,6 +589,11 @@ export function App() {
       </footer>
 
       <BetaModal open={betaOpen} onClose={() => setBetaOpen(false)} />
+      <PolicyModal
+        kind={policyModal}
+        onClose={() => setPolicyModal(null)}
+        onSwitch={next => setPolicyModal(next)}
+      />
     </div>
   );
 }

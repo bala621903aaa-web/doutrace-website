@@ -31,7 +31,7 @@ export function BetaModal({ open, onClose }: { open: boolean; onClose: () => voi
             <Burger mood="glasses" decorative wobble size={68} />
             <div>
               <Tag tone="mustard">{SITE_CONFIG.version} · {SITE_CONFIG.releaseStatus}</Tag>
-              <h3 id="beta-modal-title">当前仅开放网页演示</h3>
+              <h3 id="beta-modal-title">目前仅开放网页演示</h3>
             </div>
           </div>
           <button type="button" className="beta-close" onClick={onClose} aria-label="关闭弹窗">
@@ -41,17 +41,17 @@ export function BetaModal({ open, onClose }: { open: boolean; onClose: () => voi
 
         <div className="beta-panel__body">
           <p>
-            这里可以体验 DouTrace 的界面和交互。演示使用虚构数据，不需要登录或提供聊天记录。
+            你可以先在这里体验 DouTrace 的界面和交互。页面里展示的都是虚构对话，不需要登录，也不会读取你的聊天记录。
           </p>
           <ul className="beta-list">
             <li>
-              <strong>开发进度</strong>　已完成内置订阅代理移除、双层 AI 隐私授权、同步范围确认与遇限硬停、媒体与撤回合规整改、细粒度本地删除及专有软件许可切换；整体仍处于开发预览阶段，发布前的合规复核尚未全部结束。
+              <strong>现在做到哪一步</strong>　桌面端正在打磨聊天保存、关键词搜索、互动回顾、可选 AI 问答与本地数据管理体验。发布前的细节完善和检查还在进行中，暂时没有开放下载。
             </li>
             <li>
-              <strong>发布安排</strong>　目前没有公开安装包，发布时间尚未确定。
+              <strong>什么时候能用上</strong>　目前还没有公开安装包，具体发布时间暂未确定。如果你对功能有建议，欢迎写信告诉我们。
             </li>
             <li>
-              <strong>联系作者</strong>　欢迎反馈建议或隐私问题，请勿发送真实聊天记录、账号凭据或验证码。
+              <strong>联系与反馈</strong>　欢迎反馈想法或询问隐私相关问题，请勿在邮件中附带真实聊天记录、账号密码或验证码。
             </li>
           </ul>
         </div>
